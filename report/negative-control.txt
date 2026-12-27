@@ -1,0 +1,24 @@
+{
+  "byPhase": {
+    "setup": 2,
+    "app": 1,
+    "baseline": 0
+  },
+  "tunnelHosts": [
+    "validator.nymtech.net",
+    "gateway.example.net"
+  ],
+  "appHosts": [
+    {
+      "host": "api.ipify.org",
+      "port": 443,
+      "connections": 1,
+      "allowed": false
+    }
+  ],
+  "bypassHosts": [
+    "api.ipify.org"
+  ],
+  "result": "FAIL"
+}
+PASS: the bypass check caught the direct request (result FAIL as expected)

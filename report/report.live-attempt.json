@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "89332596-8917-4e8c-a8de-b6491a9df0fb",
+  "generatedAt": "2026-12-26T07:37:05.383Z",
+  "mode": "live",
+  "product": "x402 Mixnet Relay",
+  "environment": {
+    "node": "24.11.0",
+    "platform": "linux",
+    "arch": "x64",
+    "mixFetchVersion": "3.1.2",
+    "mixTunnelVersion": "0.3.7",
+    "bypassCheckSupported": true
+  },
+  "tunnel": {
+    "state": "failed",
+    "setupMs": 1271,
+    "error": "tunnel error: gateway selection error: experienced an issue with internal client components: gateway client error (HQ6ppDFwJD5tyKzGwKv79pzeYajmyKgAtGnLft5hZyMY): There was a network error: Connection closed normally"
+  },
+  "outboundFlows": [
+    {
+      "id": "bnb-rpc-eth_blockNumber",
+      "name": "BNB RPC eth_blockNumber",
+      "destination": "https://bsc-dataseed.bnbchain.org (chainId 56)",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "x402-catalog",
+      "name": "x402 API catalog",
+      "destination": "https://dofarmin-x402-production.up.railway.app/catalog",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "x402-paid-call",
+      "name": "x402 paid call (402 payment challenge, no payment sent)",
+      "destination": "https://dofarmin-x402-production.up.railway.app/v1/json-repair -> HTTP 402 PAYMENT-REQUIRED",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "echo-source-ip",
+      "name": "Echo source-IP check (Part 2)",
+      "destination": "https://api.ipify.org?format=json",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "bnb-mainnet-eth_getBalance",
+      "name": "BNB RPC eth_getBalance (mainnet, burn address 0x…dEaD)",
+      "destination": "https://bsc-dataseed.bnbchain.org eth_getBalance",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "bnb-testnet-eth_blockNumber",
+      "name": "BNB RPC testnet eth_blockNumber (chainId 97)",
+      "destination": "https://bsc-testnet-rpc.publicnode.com eth_blockNumber",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "nym-api",
+      "name": "nym-api topology & exit discovery",
+      "destination": "https://validator.nymtech.net",
+      "route": "clearnet",
+      "reason": "The tunnel itself: the client needs the network topology before it can send a packet into the mixnet."
+    },
+    {
+      "id": "entry-gateway",
+      "name": "Entry gateway WebSocket",
+      "destination": "wss://stake-16.turquoiselab.io:9001",
+      "route": "clearnet",
+      "reason": "The tunnel itself: carries the mixnet packets. The gateway sees the client IP address but not the destinations of its requests."
+    },
+    {
+      "id": "baseline-bnb-rpc-eth_blockNumber",
+      "name": "BNB RPC eth_blockNumber — direct baseline",
+      "destination": "https://bsc-dataseed.bnbchain.org (chainId 56)",
+      "route": "clearnet",
+      "reason": "Direct baseline for the source-IP comparison (Part 2) and the latency measurement (Part 4); made last, in phase \"baseline\"."
+    },
+    {
+      "id": "baseline-x402-catalog",
+      "name": "x402 API catalog — direct baseline",
+      "destination": "https://dofarmin-x402-production.up.railway.app/catalog",
+      "route": "clearnet",
+      "reason": "Direct baseline for the source-IP comparison (Part 2) and the latency measurement (Part 4); made last, in phase \"baseline\"."
+    },
+    {
+      "id": "baseline-x402-paid-call",
+      "name": "x402 paid call (402 payment challenge, no payment sent) — direct baseline",
+      "destination": "https://dofarmin-x402-production.up.railway.app/v1/json-repair -> HTTP 402 PAYMENT-REQUIRED",
+      "route": "clearnet",
+      "reason": "Direct baseline for the source-IP comparison (Part 2) and the latency measurement (Part 4); made last, in phase \"baseline\"."
+    },
+    {
+      "id": "baseline-echo",
+      "name": "Echo source-IP check — direct baseline",
+      "destination": "https://api.ipify.org?format=json",
+      "route": "clearnet",
+      "reason": "Direct half of the source-IP comparison (Part 2); made in phase \"baseline\"."
+    }
+  ],
+  "sourceIp": null,
+  "bypassCheck": {
+    "result": "NOT_RUN",
+    "reason": "tunnel setup failed before the app phase"
+  },
+  "latency": null,
+  "e2e": {
+    "flows": []
+  },
+  "notes": [
+    "Tunnel setup failed; no mixnet measurement was taken. Run again where the entry gateway WebSocket (port 9001) is reachable."
+  ],
+  "verdict": {
+    "coverage": "LISTED",
+    "sourceIp": "NOT_MEASURED",
+    "bypass": "NOT_RUN",
+    "latency": "INCOMPLETE",
+    "overall": "BLOCKED (tunnel failed)"
+  }
+}

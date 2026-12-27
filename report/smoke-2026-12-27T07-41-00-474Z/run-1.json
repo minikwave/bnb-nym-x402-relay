@@ -1,0 +1,96 @@
+{
+  "startedUTC": "2026-12-27T07:41:05.689Z",
+  "env": {
+    "node": "24.22.3",
+    "os": "win32",
+    "mixFetch": "3.1.2",
+    "mixTunnel": "0.3.7"
+  },
+  "endpoints": {
+    "echo": "https://api.ipify.org?format=json",
+    "x402": "https://dofarmin-x402-production.up.railway.app/v1/json-repair",
+    "bsc97": "https://bsc-testnet-rpc.publicnode.com",
+    "catalog": "https://dofarmin-x402-production.up.railway.app/catalog"
+  },
+  "limits": {
+    "setupMs": 90000,
+    "mixMs": 60000,
+    "directMs": 12000,
+    "dnsTimeoutMs": 12000
+  },
+  "tunnel": {
+    "state": "failed",
+    "elapsedMs": 68652,
+    "cause": "setup_error"
+  },
+  "opened": [
+    {
+      "origin": "wss://nym-exit.nl-14.silentriver.foo:9001",
+      "ms": 2651
+    },
+    {
+      "origin": "wss://nym-exit.nl-14.silentriver.foo:9001",
+      "ms": 5587
+    }
+  ],
+  "mix": {},
+  "direct": {},
+  "source": null,
+  "sockets": {
+    "mechanism": "node:diagnostics_channel net.client.socket",
+    "started": true,
+    "subscribed": false,
+    "ranToCompletion": true,
+    "byPhase": {
+      "setup": 5,
+      "app": 0,
+      "baseline": 0
+    },
+    "connections": [
+      {
+        "phase": "setup",
+        "host": "validator.nymtech.net",
+        "port": 443
+      },
+      {
+        "phase": "setup",
+        "host": "nym-exit.nl-14.silentriver.foo",
+        "port": 9001
+      },
+      {
+        "phase": "setup",
+        "host": "validator.nymtech.net",
+        "port": 443
+      },
+      {
+        "phase": "setup",
+        "host": "validator.nymtech.net",
+        "port": 443
+      },
+      {
+        "phase": "setup",
+        "host": "nym-exit.nl-14.silentriver.foo",
+        "port": 9001
+      }
+    ],
+    "tunnelHosts": [
+      "validator.nymtech.net",
+      "nym-exit.nl-14.silentriver.foo"
+    ],
+    "tunnelHostsIncludeNymApi": true,
+    "appHosts": [],
+    "bypassHosts": [],
+    "result": "PASS",
+    "limits": [
+      "It sees new TCP connections only. A leaked request that reuses an idle keep-alive socket to a host the baseline already contacted can go unseen; the direct baseline requests are therefore made after the app flows (phase \"baseline\", ignored).",
+      "It sees no UDP: QUIC and operating-system DNS lookups do not show. The app has no QUIC or raw-UDP flows.",
+      "It allows the tunnel hosts (the nym-api and the entry gateway) in every phase; a direct app request to those hosts would not be reported.",
+      "It sees one thread: worker threads and child processes have their own channels. The relay runs its network code on the main thread.",
+      "It detects, but does not stop: the request has left when the check records it. Node.js has no in-process equivalent of Content Security Policy. A bypass fails the run."
+    ]
+  },
+  "pass": false,
+  "failure": "setup",
+  "wss9001": false,
+  "finishedUTC": "2026-12-27T07:42:14.346Z"
+}

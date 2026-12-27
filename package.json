@@ -1,0 +1,23 @@
+{
+  "name": "x402-mixnet-relay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Routes BNB Smart Chain RPC and x402 API calls through the Nym mixnet and produces a 4-part Nym Routing Report (BNB Privacy Hackathon — Nym track).",
+  "engines": {
+    "node": "^22.17.0 || >=24.2.0"
+  },
+  "scripts": {
+    "check:node": "node scripts/check-node.mjs",
+    "report": "node scripts/run-routing-report.mjs",
+    "report:dry": "node scripts/run-routing-report.mjs --mode=dry",
+    "render": "node scripts/render-report.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node scripts/live-smoke.mjs",
+    "relay": "node src/relay-server.mjs"
+  },
+  "dependencies": {
+    "@nymproject/mix-fetch": "3.1.2",
+    "viem": "^2.40.0"
+  }
+}

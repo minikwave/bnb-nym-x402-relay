@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "b6a07116-9ac5-4ed8-8ee3-6ca213066950",
+  "generatedAt": "2026-12-26T07:38:38.922Z",
+  "mode": "clearnet-baseline",
+  "product": "x402 Mixnet Relay",
+  "environment": {
+    "node": "24.11.0",
+    "platform": "linux",
+    "arch": "x64",
+    "mixFetchVersion": "3.1.2",
+    "mixTunnelVersion": "0.3.7",
+    "bypassCheckSupported": true
+  },
+  "tunnel": {
+    "state": "not-run",
+    "setupMs": null,
+    "error": null
+  },
+  "outboundFlows": [
+    {
+      "id": "bnb-rpc-eth_blockNumber",
+      "name": "BNB RPC eth_blockNumber",
+      "destination": "https://bsc-dataseed.bnbchain.org (chainId 56)",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "x402-catalog",
+      "name": "x402 API catalog",
+      "destination": "https://dofarmin-x402-production.up.railway.app/catalog",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "x402-paid-call",
+      "name": "x402 paid call (402 payment challenge, no payment sent)",
+      "destination": "https://dofarmin-x402-production.up.railway.app/v1/json-repair -> HTTP 402 PAYMENT-REQUIRED",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "echo-source-ip",
+      "name": "Echo source-IP check (Part 2)",
+      "destination": "https://api.ipify.org?format=json",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "bnb-mainnet-eth_getBalance",
+      "name": "BNB RPC eth_getBalance (mainnet, burn address 0x…dEaD)",
+      "destination": "https://bsc-dataseed.bnbchain.org eth_getBalance",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "bnb-testnet-eth_blockNumber",
+      "name": "BNB RPC testnet eth_blockNumber (chainId 97)",
+      "destination": "https://bsc-testnet-rpc.publicnode.com eth_blockNumber",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "viem-bnb-getBlockNumber",
+      "name": "viem getBlockNumber (BSC mainnet, http fetchFn adapter)",
+      "destination": "viem → https://bsc-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "nym-api",
+      "name": "nym-api topology & exit discovery",
+      "destination": "https://validator.nymtech.net",
+      "route": "clearnet",
+      "reason": "The tunnel itself: the client needs the network topology before it can send a packet into the mixnet."
+    },
+    {
+      "id": "entry-gateway",
+      "name": "Entry gateway WebSocket",
+      "destination": "wss://<selected gateway>:9001",
+      "route": "clearnet",
+      "reason": "The tunnel itself: carries the mixnet packets. The gateway sees the client IP address but not the destinations of its requests."
+    },
+    {
+      "id": "baseline-bnb-rpc-eth_blockNumber",
+      "name": "BNB RPC eth_blockNumber — direct baseline",
+      "destination": "https://bsc-dataseed.bnbchain.org (chainId 56)",
+      "route": "clearnet",
+      "reason": "Direct baseline for the source-IP comparison (Part 2) and the latency measurement (Part 4); made last, in phase \"baseline\"."
+    },
+    {
+      "id": "baseline-x402-catalog",
+      "name": "x402 API catalog — direct baseline",
+      "destination": "https://dofarmin-x402-production.up.railway.app/catalog",
+      "route": "clearnet",
+      "reason": "Direct baseline for the source-IP comparison (Part 2) and the latency measurement (Part 4); made last, in phase \"baseline\"."
+    },
+    {
+      "id": "baseline-x402-paid-call",
+      "name": "x402 paid call (402 payment challenge, no payment sent) — direct baseline",
+      "destination": "https://dofarmin-x402-production.up.railway.app/v1/json-repair -> HTTP 402 PAYMENT-REQUIRED",
+      "route": "clearnet",
+      "reason": "Direct baseline for the source-IP comparison (Part 2) and the latency measurement (Part 4); made last, in phase \"baseline\"."
+    },
+    {
+      "id": "baseline-echo",
+      "name": "Echo source-IP check — direct baseline",
+      "destination": "https://api.ipify.org?format=json",
+      "route": "clearnet",
+      "reason": "Direct half of the source-IP comparison (Part 2); made in phase \"baseline\"."
+    }
+  ],
+  "sourceIp": {
+    "echoService": "ipify",
+    "echoUrl": "https://api.ipify.org?format=json",
+    "mixnetIp": null,
+    "mixnetMs": null,
+    "directIpMeasured": true,
+    "directIpRedacted": "203.0.113.7",
+    "differ": null,
+    "result": "NOT_MEASURED"
+  },
+  "bypassCheck": {
+    "result": "NOT_RUN",
+    "reason": "no tunnel in a clearnet-baseline run"
+  },
+  "latency": {
+    "runs": 3,
+    "setupMs": null,
+    "flows": [
+      {
+        "id": "bnb-rpc-eth_blockNumber",
+        "name": "BNB RPC eth_blockNumber",
+        "description": "POST https://bsc-dataseed.bnbchain.org (chainId 56)",
+        "mixnet": {
+          "medianMs": null,
+          "ok": false,
+          "runs": []
+        },
+        "direct": {
+          "medianMs": 66,
+          "ok": true,
+          "runs": [
+            {
+              "run": 1,
+              "ms": 271,
+              "ok": true,
+              "status": 200,
+              "summary": "blockNumber=141561846"
+            },
+            {
+              "run": 2,
+              "ms": 66,
+              "ok": true,
+              "status": 200,
+              "summary": "blockNumber=141561846"
+            },
+            {
+              "run": 3,
+              "ms": 66,
+              "ok": true,
+              "status": 200,
+              "summary": "blockNumber=141561846"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x402-catalog",
+        "name": "x402 API catalog",
+        "description": "GET https://dofarmin-x402-production.up.railway.app/catalog",
+        "mixnet": {
+          "medianMs": null,
+          "ok": false,
+          "runs": []
+        },
+        "direct": {
+          "medianMs": 217,
+          "ok": true,
+          "runs": [
+            {
+              "run": 1,
+              "ms": 282,
+              "ok": true,
+              "status": 200,
+              "summary": "tools=52"
+            },
+            {
+              "run": 2,
+              "ms": 212,
+              "ok": true,
+              "status": 200,
+              "summary": "tools=52"
+            },
+            {
+              "run": 3,
+              "ms": 217,
+              "ok": true,
+              "status": 200,
+              "summary": "tools=52"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x402-paid-call",
+        "name": "x402 paid call (402 payment challenge, no payment sent)",
+        "description": "POST https://dofarmin-x402-production.up.railway.app/v1/json-repair -> HTTP 402 PAYMENT-REQUIRED",
+        "mixnet": {
+          "medianMs": null,
+          "ok": false,
+          "runs": []
+        },
+        "direct": {
+          "medianMs": 210,
+          "ok": true,
+          "runs": [
+            {
+              "run": 1,
+              "ms": 205,
+              "ok": true,
+              "status": 402,
+              "summary": "HTTP 402, accepts eip155:8453 2000 (x402Version=2)"
+            },
+            {
+              "run": 2,
+              "ms": 281,
+              "ok": true,
+              "status": 402,
+              "summary": "HTTP 402, accepts eip155:8453 2000 (x402Version=2)"
+            },
+            {
+              "run": 3,
+              "ms": 210,
+              "ok": true,
+              "status": 402,
+              "summary": "HTTP 402, accepts eip155:8453 2000 (x402Version=2)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "e2e": {
+    "flows": [
+      {
+        "id": "bnb-mainnet-eth_getBalance",
+        "name": "BNB RPC eth_getBalance (mainnet, burn address 0x…dEaD)",
+        "description": "POST https://bsc-dataseed.bnbchain.org eth_getBalance",
+        "ok": true,
+        "status": 200,
+        "ms": 70,
+        "summary": "wei=0xf037a0641ee141a27d451"
+      },
+      {
+        "id": "bnb-testnet-eth_blockNumber",
+        "name": "BNB RPC testnet eth_blockNumber (chainId 97)",
+        "description": "POST https://bsc-testnet-rpc.publicnode.com eth_blockNumber",
+        "ok": true,
+        "status": 200,
+        "ms": 129,
+        "summary": "blockNumber=150688274"
+      },
+      {
+        "id": "viem-bnb-getBlockNumber",
+        "name": "viem getBlockNumber (BSC mainnet, http fetchFn adapter)",
+        "description": "viem → https://bsc-dataseed.bnbchain.org",
+        "ok": true,
+        "status": 200,
+        "ms": 72,
+        "summary": "viem blockNumber=141561850 chainId=56"
+      }
+    ]
+  },
+  "notes": [
+    "Clearnet baseline only. The mixnet half (Parts 2-4) needs an environment where the entry gateway WebSocket on port 9001 is reachable."
+  ],
+  "verdict": {
+    "coverage": "LISTED",
+    "sourceIp": "NOT_MEASURED",
+    "bypass": "NOT_RUN",
+    "latency": "BASELINE ONLY (direct)",
+    "overall": "BASELINE ONLY"
+  }
+}

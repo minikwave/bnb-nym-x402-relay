@@ -1,0 +1,27 @@
+✔ nodeSupportsBypassCheck: 22.17+ / 24.2+ / 25+ (6.0137ms)
+✔ bypass check: app connections only to tunnel hosts -> PASS (20.8959ms)
+✔ bypass check: an app connection to another host -> FAIL and the host is named (11.4902ms)
+✔ bypass check: baseline-phase connections are ignored (18.334ms)
+✔ bypass check: a check that never subscribed FAILs (1.4662ms)
+✔ reject missing and malformed PAYMENT-REQUIRED, including an incomplete offer (3.7797ms)
+✔ a 402 without its header fails even if the response body contains an offer (77.3838ms)
+✔ the request is unsigned and the public proof excludes the raw challenge and its payee (5.1083ms)
+✔ read-only relay rejects broadcast and non-demo merchant routes before contacting the transport (1.2674ms)
+✔ local HTTP agent gets the actual challenge header back, using an offline fixture (5184.79ms)
+✔ median: odd and even counts (2.8274ms)
+✔ parseEchoIp: json and text echo formats, rejects non-IP bodies (1.6394ms)
+✔ escapeCell escapes pipes and newlines (0.4434ms)
+✔ computeVerdict: live PASS report (2.0895ms)
+✔ computeVerdict: dry run is never PASS (0.3571ms)
+✔ computeVerdict: failed tunnel is BLOCKED (0.2377ms)
+✔ computeVerdict: baseline-only is BASELINE ONLY (0.2888ms)
+✔ renderRoutingReport contains the four required parts and the redacted direct IP (6.592ms)
+✔ renderRoutingReport shows the dry-run warning banner (0.7098ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14029.9006

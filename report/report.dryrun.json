@@ -1,0 +1,405 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "4f752fb2-edac-40ee-b946-4878b2947660",
+  "generatedAt": "2026-12-26T07:38:53.290Z",
+  "mode": "dry-run-simulated",
+  "product": "x402 Mixnet Relay",
+  "environment": {
+    "node": "24.11.0",
+    "platform": "linux",
+    "arch": "x64",
+    "mixFetchVersion": "3.1.2",
+    "mixTunnelVersion": "0.3.7",
+    "bypassCheckSupported": true
+  },
+  "tunnel": {
+    "state": "ready",
+    "setupMs": 8200,
+    "error": null,
+    "simulated": true
+  },
+  "outboundFlows": [
+    {
+      "id": "bnb-rpc-eth_blockNumber",
+      "name": "BNB RPC eth_blockNumber",
+      "destination": "https://bsc-dataseed.bnbchain.org (chainId 56)",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "x402-catalog",
+      "name": "x402 API catalog",
+      "destination": "https://dofarmin-x402-production.up.railway.app/catalog",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "x402-paid-call",
+      "name": "x402 paid call (402 payment challenge, no payment sent)",
+      "destination": "https://dofarmin-x402-production.up.railway.app/v1/json-repair -> HTTP 402 PAYMENT-REQUIRED",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "echo-source-ip",
+      "name": "Echo source-IP check (Part 2)",
+      "destination": "https://api.ipify.org?format=json",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "bnb-mainnet-eth_getBalance",
+      "name": "BNB RPC eth_getBalance (mainnet, burn address 0x…dEaD)",
+      "destination": "https://bsc-dataseed.bnbchain.org eth_getBalance",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "bnb-testnet-eth_blockNumber",
+      "name": "BNB RPC testnet eth_blockNumber (chainId 97)",
+      "destination": "https://bsc-testnet-rpc.publicnode.com eth_blockNumber",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "viem-bnb-getBlockNumber",
+      "name": "viem getBlockNumber (BSC mainnet, http fetchFn adapter)",
+      "destination": "viem → https://bsc-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "id": "nym-api",
+      "name": "nym-api topology & exit discovery",
+      "destination": "https://validator.nymtech.net",
+      "route": "clearnet",
+      "reason": "The tunnel itself: the client needs the network topology before it can send a packet into the mixnet."
+    },
+    {
+      "id": "entry-gateway",
+      "name": "Entry gateway WebSocket",
+      "destination": "wss://gateway.example.net:9001",
+      "route": "clearnet",
+      "reason": "The tunnel itself: carries the mixnet packets. The gateway sees the client IP address but not the destinations of its requests."
+    },
+    {
+      "id": "baseline-bnb-rpc-eth_blockNumber",
+      "name": "BNB RPC eth_blockNumber — direct baseline",
+      "destination": "https://bsc-dataseed.bnbchain.org (chainId 56)",
+      "route": "clearnet",
+      "reason": "Direct baseline for the source-IP comparison (Part 2) and the latency measurement (Part 4); made last, in phase \"baseline\"."
+    },
+    {
+      "id": "baseline-x402-catalog",
+      "name": "x402 API catalog — direct baseline",
+      "destination": "https://dofarmin-x402-production.up.railway.app/catalog",
+      "route": "clearnet",
+      "reason": "Direct baseline for the source-IP comparison (Part 2) and the latency measurement (Part 4); made last, in phase \"baseline\"."
+    },
+    {
+      "id": "baseline-x402-paid-call",
+      "name": "x402 paid call (402 payment challenge, no payment sent) — direct baseline",
+      "destination": "https://dofarmin-x402-production.up.railway.app/v1/json-repair -> HTTP 402 PAYMENT-REQUIRED",
+      "route": "clearnet",
+      "reason": "Direct baseline for the source-IP comparison (Part 2) and the latency measurement (Part 4); made last, in phase \"baseline\"."
+    },
+    {
+      "id": "baseline-echo",
+      "name": "Echo source-IP check — direct baseline",
+      "destination": "https://api.ipify.org?format=json",
+      "route": "clearnet",
+      "reason": "Direct half of the source-IP comparison (Part 2); made in phase \"baseline\"."
+    }
+  ],
+  "sourceIp": {
+    "echoService": "ipify",
+    "echoUrl": "https://api.ipify.org?format=json",
+    "mixnetIp": "198.51.100.24",
+    "mixnetMs": 1600,
+    "directIpMeasured": true,
+    "directIpRedacted": "203.0.113.7",
+    "differ": true,
+    "result": "PASS",
+    "simulated": true
+  },
+  "bypassCheck": {
+    "mechanism": "node:diagnostics_channel net.client.socket",
+    "started": true,
+    "subscribed": false,
+    "ranToCompletion": true,
+    "byPhase": {
+      "setup": 5,
+      "app": 0,
+      "baseline": 0
+    },
+    "connections": [
+      {
+        "phase": "setup",
+        "host": "validator.nymtech.net",
+        "port": 443
+      },
+      {
+        "phase": "setup",
+        "host": "validator.nymtech.net",
+        "port": 443
+      },
+      {
+        "phase": "setup",
+        "host": "validator.nymtech.net",
+        "port": 443
+      },
+      {
+        "phase": "setup",
+        "host": "gateway.example.net",
+        "port": 9001
+      },
+      {
+        "phase": "setup",
+        "host": "gateway.example.net",
+        "port": 9001
+      }
+    ],
+    "tunnelHosts": [
+      "validator.nymtech.net",
+      "gateway.example.net"
+    ],
+    "tunnelHostsIncludeNymApi": true,
+    "appHosts": [],
+    "bypassHosts": [],
+    "result": "PASS",
+    "limits": [
+      "It sees new TCP connections only. A leaked request that reuses an idle keep-alive socket to a host the baseline already contacted can go unseen; the direct baseline requests are therefore made after the app flows (phase \"baseline\", ignored).",
+      "It sees no UDP: QUIC and operating-system DNS lookups do not show. The app has no QUIC or raw-UDP flows.",
+      "It allows the tunnel hosts (the nym-api and the entry gateway) in every phase; a direct app request to those hosts would not be reported.",
+      "It sees one thread: worker threads and child processes have their own channels. The relay runs its network code on the main thread.",
+      "It detects, but does not stop: the request has left when the check records it. Node.js has no in-process equivalent of Content Security Policy. A bypass fails the run."
+    ],
+    "simulated": true
+  },
+  "latency": {
+    "runs": 3,
+    "setupMs": 8200,
+    "flows": [
+      {
+        "id": "bnb-rpc-eth_blockNumber",
+        "name": "BNB RPC eth_blockNumber",
+        "description": "POST https://bsc-dataseed.bnbchain.org (chainId 56)",
+        "mixnet": {
+          "medianMs": 702,
+          "ok": true,
+          "runs": [
+            {
+              "run": 1,
+              "ms": 702,
+              "ok": true,
+              "status": 200,
+              "summary": "blockNumber=141560785"
+            },
+            {
+              "run": 2,
+              "ms": 651,
+              "ok": true,
+              "status": 200,
+              "summary": "blockNumber=141560785"
+            },
+            {
+              "run": 3,
+              "ms": 790,
+              "ok": true,
+              "status": 200,
+              "summary": "blockNumber=141560785"
+            }
+          ]
+        },
+        "direct": {
+          "medianMs": 108,
+          "ok": true,
+          "runs": [
+            {
+              "run": 1,
+              "ms": 108,
+              "ok": true,
+              "status": 200,
+              "summary": "blockNumber=141560785"
+            },
+            {
+              "run": 2,
+              "ms": 132,
+              "ok": true,
+              "status": 200,
+              "summary": "blockNumber=141560785"
+            },
+            {
+              "run": 3,
+              "ms": 101,
+              "ok": true,
+              "status": 200,
+              "summary": "blockNumber=141560785"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x402-catalog",
+        "name": "x402 API catalog",
+        "description": "GET https://dofarmin-x402-production.up.railway.app/catalog",
+        "mixnet": {
+          "medianMs": 1180,
+          "ok": true,
+          "runs": [
+            {
+              "run": 1,
+              "ms": 1180,
+              "ok": true,
+              "status": 200,
+              "summary": "tools=52"
+            },
+            {
+              "run": 2,
+              "ms": 990,
+              "ok": true,
+              "status": 200,
+              "summary": "tools=52"
+            },
+            {
+              "run": 3,
+              "ms": 1310,
+              "ok": true,
+              "status": 200,
+              "summary": "tools=52"
+            }
+          ]
+        },
+        "direct": {
+          "medianMs": 264,
+          "ok": true,
+          "runs": [
+            {
+              "run": 1,
+              "ms": 264,
+              "ok": true,
+              "status": 200,
+              "summary": "tools=52"
+            },
+            {
+              "run": 2,
+              "ms": 251,
+              "ok": true,
+              "status": 200,
+              "summary": "tools=52"
+            },
+            {
+              "run": 3,
+              "ms": 300,
+              "ok": true,
+              "status": 200,
+              "summary": "tools=52"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x402-paid-call",
+        "name": "x402 paid call (402 payment challenge, no payment sent)",
+        "description": "POST https://dofarmin-x402-production.up.railway.app/v1/json-repair -> HTTP 402 PAYMENT-REQUIRED",
+        "mixnet": {
+          "medianMs": 1540,
+          "ok": true,
+          "runs": [
+            {
+              "run": 1,
+              "ms": 1540,
+              "ok": true,
+              "status": 402,
+              "summary": "HTTP 402, accepts eip155:8453 2000 (x402Version=2)"
+            },
+            {
+              "run": 2,
+              "ms": 1690,
+              "ok": true,
+              "status": 402,
+              "summary": "HTTP 402, accepts eip155:8453 2000 (x402Version=2)"
+            },
+            {
+              "run": 3,
+              "ms": 1425,
+              "ok": true,
+              "status": 402,
+              "summary": "HTTP 402, accepts eip155:8453 2000 (x402Version=2)"
+            }
+          ]
+        },
+        "direct": {
+          "medianMs": 289,
+          "ok": true,
+          "runs": [
+            {
+              "run": 1,
+              "ms": 289,
+              "ok": true,
+              "status": 402,
+              "summary": "HTTP 402, accepts eip155:8453 2000 (x402Version=2)"
+            },
+            {
+              "run": 2,
+              "ms": 301,
+              "ok": true,
+              "status": 402,
+              "summary": "HTTP 402, accepts eip155:8453 2000 (x402Version=2)"
+            },
+            {
+              "run": 3,
+              "ms": 276,
+              "ok": true,
+              "status": 402,
+              "summary": "HTTP 402, accepts eip155:8453 2000 (x402Version=2)"
+            }
+          ]
+        }
+      }
+    ],
+    "simulated": true
+  },
+  "e2e": {
+    "flows": [
+      {
+        "id": "bnb-mainnet-eth_getBalance",
+        "name": "BNB RPC eth_getBalance (mainnet, burn address 0x…dEaD)",
+        "description": "POST https://bsc-dataseed.bnbchain.org eth_getBalance",
+        "ok": true,
+        "status": 200,
+        "ms": 800,
+        "summary": "simulated"
+      },
+      {
+        "id": "bnb-testnet-eth_blockNumber",
+        "name": "BNB RPC testnet eth_blockNumber (chainId 97)",
+        "description": "POST https://bsc-testnet-rpc.publicnode.com eth_blockNumber",
+        "ok": true,
+        "status": 200,
+        "ms": 800,
+        "summary": "simulated"
+      },
+      {
+        "id": "viem-bnb-getBlockNumber",
+        "name": "viem getBlockNumber (BSC mainnet, http fetchFn adapter)",
+        "description": "viem → https://bsc-dataseed.bnbchain.org",
+        "ok": true,
+        "status": 200,
+        "ms": 800,
+        "summary": "simulated"
+      }
+    ],
+    "simulated": true
+  },
+  "notes": [
+    "DRY RUN: every IP, latency and count in this report is synthetic; used only to validate the pipeline."
+  ],
+  "verdict": {
+    "coverage": "LISTED",
+    "sourceIp": "PASS",
+    "bypass": "PASS",
+    "latency": "SIMULATED",
+    "overall": "DRY_RUN (SIMULATED)"
+  }
+}

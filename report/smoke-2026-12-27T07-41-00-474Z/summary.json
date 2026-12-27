@@ -1,0 +1,51 @@
+{
+  "attempts": 3,
+  "passes": 0,
+  "medians": {
+    "mix": {
+      "echo": {
+        "n": 1,
+        "ms": 8992
+      },
+      "x402": {
+        "n": 1,
+        "ms": 22002
+      },
+      "chain": {
+        "n": 0,
+        "ms": null
+      },
+      "block": {
+        "n": 0,
+        "ms": null
+      },
+      "catalog": {
+        "n": 0,
+        "ms": null
+      }
+    },
+    "direct": {
+      "echo": {
+        "n": 2,
+        "ms": 295
+      },
+      "x402": {
+        "n": 2,
+        "ms": 349
+      },
+      "chain": {
+        "n": 2,
+        "ms": 167
+      },
+      "block": {
+        "n": 2,
+        "ms": 156
+      },
+      "catalog": {
+        "n": 2,
+        "ms": 201
+      }
+    }
+  },
+  "readyMedianMs": 11649
+}

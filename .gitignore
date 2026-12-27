@@ -1,0 +1,12 @@
+node_modules/
+report/raw/
+*.log
+!report/smoke-*/live.log
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+/site/
