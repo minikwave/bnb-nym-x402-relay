@@ -9,13 +9,24 @@
 <script defer src="measurements.js"></script><script defer src="replay.js"></script>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><i></i> x402 Mixnet Relay</div><div class="chip">OFFLINE REPLAY</div></div></header>
+<header><div class="wrap"><div class="brand"><i></i> x402 Mixnet Relay</div><div class="actions"><a href="https://minikwave.github.io/bnb-nym-x402-relay/video/" id="video">Watch 2 min ↗</a><div class="chip">OFFLINE REPLAY</div></div></div></header>
 <main class="wrap">
 <div class="line top">
   <div><div class="over">NYM &nbsp; / &nbsp; BSC TESTNET</div><h1>Did the request get through?</h1></div>
   <div><label for="trial">Recorded trial</label><select id="trial"></select></div>
 </div>
 <p id="aggregate"></p>
+<details id="latency">
+<summary id="compare"><span id="echo-summary"></span><span class="prompt">Compare medians</span></summary>
+<div class="evidence">
+<table aria-label="Median latency for successful direct and Nym requests in the same trial" aria-describedby="method">
+  <thead><tr><th scope="col">Request</th><th scope="col">Pairs</th><th scope="col">Direct</th><th scope="col">Via Nym</th><th scope="col" class="trials">Trials</th></tr></thead>
+  <tbody id="median-rows"></tbody>
+</table>
+<p id="method">Each row includes only trials where both routes succeeded for that request. Timings exclude tunnel setup.</p>
+<p id="configs">B1 stopped during setup. B2 reached the merchant but its chain check timed out. F used the official RPC, preferred nodes, concurrent requests and longer timeouts. These trials cannot isolate one cause.</p>
+</div>
+</details>
 <section aria-live="polite">
 <div class="stats">
   <div><span>Tunnel ready</span><b id="time"></b><small id="ws"></small></div>
@@ -26,7 +37,7 @@
 <div class="columns">
 <div class="panel">
 <h2>Response by route</h2>
-<table><thead><tr><th>Flow</th><th>Mixnet</th><th>Direct</th></tr></thead><tbody id="rows"></tbody></table>
+<table aria-label="Selected trial results"><thead><tr><th>Flow</th><th>Mixnet</th><th>Direct</th></tr></thead><tbody id="rows"></tbody></table>
 <p>Each timing covers one request. A dash means there was no measurement. The direct run is a separate comparison.</p>
 </div>
 <div class="panel side"><div class="over">UNPAID REQUEST</div>

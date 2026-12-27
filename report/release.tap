@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: nodeSupportsBypassCheck: 22.17+ / 24.2+ / 25+
+ok 1 - nodeSupportsBypassCheck: 22.17+ / 24.2+ / 25+
+  ---
+  duration_ms: 2.1233
+  type: 'test'
+  ...
+# Subtest: bypass check: app connections only to tunnel hosts -> PASS
+ok 2 - bypass check: app connections only to tunnel hosts -> PASS
+  ---
+  duration_ms: 8.701
+  type: 'test'
+  ...
+# Subtest: bypass check: an app connection to another host -> FAIL and the host is named
+ok 3 - bypass check: an app connection to another host -> FAIL and the host is named
+  ---
+  duration_ms: 12.3725
+  type: 'test'
+  ...
+# Subtest: bypass check: baseline-phase connections are ignored
+ok 4 - bypass check: baseline-phase connections are ignored
+  ---
+  duration_ms: 15.0804
+  type: 'test'
+  ...
+# Subtest: bypass check: a check that never subscribed FAILs
+ok 5 - bypass check: a check that never subscribed FAILs
+  ---
+  duration_ms: 0.3198
+  type: 'test'
+  ...
+# Subtest: reject missing and malformed PAYMENT-REQUIRED, including an incomplete offer
+ok 6 - reject missing and malformed PAYMENT-REQUIRED, including an incomplete offer
+  ---
+  duration_ms: 5.1784
+  type: 'test'
+  ...
+# Subtest: a 402 without its header fails even if the response body contains an offer
+ok 7 - a 402 without its header fails even if the response body contains an offer
+  ---
+  duration_ms: 62.6075
+  type: 'test'
+  ...
+# Subtest: the request is unsigned and the public proof excludes the raw challenge and its payee
+ok 8 - the request is unsigned and the public proof excludes the raw challenge and its payee
+  ---
+  duration_ms: 2.1073
+  type: 'test'
+  ...
+# Subtest: read-only relay rejects broadcast and non-demo merchant routes before contacting the transport
+ok 9 - read-only relay rejects broadcast and non-demo merchant routes before contacting the transport
+  ---
+  duration_ms: 1.4706
+  type: 'test'
+  ...
+# Subtest: local HTTP agent gets the actual challenge header back, using an offline fixture
+ok 10 - local HTTP agent gets the actual challenge header back, using an offline fixture
+  ---
+  duration_ms: 2842.4815
+  type: 'test'
+  ...
+# Subtest: The five latency rows use exactly the same trial pairs as the routing report
+ok 11 - The five latency rows use exactly the same trial pairs as the routing report
+  ---
+  duration_ms: 91.9413
+  type: 'test'
+  ...
+# Subtest: Pairing drops both timings when a route fails or has no measured duration
+ok 12 - Pairing drops both timings when a route fails or has no measured duration
+  ---
+  duration_ms: 2.091
+  type: 'test'
+  ...
+# Subtest: Trial navigation distinguishes setup failure, partial success and a full pass
+ok 13 - Trial navigation distinguishes setup failure, partial success and a full pass
+  ---
+  duration_ms: 1.9026
+  type: 'test'
+  ...
+# Subtest: median: odd and even counts
+ok 14 - median: odd and even counts
+  ---
+  duration_ms: 1.072
+  type: 'test'
+  ...
+# Subtest: parseEchoIp: json and text echo formats, rejects non-IP bodies
+ok 15 - parseEchoIp: json and text echo formats, rejects non-IP bodies
+  ---
+  duration_ms: 0.7764
+  type: 'test'
+  ...
+# Subtest: escapeCell escapes pipes and newlines
+ok 16 - escapeCell escapes pipes and newlines
+  ---
+  duration_ms: 0.2031
+  type: 'test'
+  ...
+# Subtest: computeVerdict: live PASS report
+ok 17 - computeVerdict: live PASS report
+  ---
+  duration_ms: 0.5425
+  type: 'test'
+  ...
+# Subtest: computeVerdict: dry run is never PASS
+ok 18 - computeVerdict: dry run is never PASS
+  ---
+  duration_ms: 0.2407
+  type: 'test'
+  ...
+# Subtest: computeVerdict: failed tunnel is BLOCKED
+ok 19 - computeVerdict: failed tunnel is BLOCKED
+  ---
+  duration_ms: 0.1501
+  type: 'test'
+  ...
+# Subtest: computeVerdict: baseline-only is BASELINE ONLY
+ok 20 - computeVerdict: baseline-only is BASELINE ONLY
+  ---
+  duration_ms: 0.157
+  type: 'test'
+  ...
+# Subtest: renderRoutingReport contains the four required parts and the redacted direct IP
+ok 21 - renderRoutingReport contains the four required parts and the redacted direct IP
+  ---
+  duration_ms: 1.1621
+  type: 'test'
+  ...
+# Subtest: renderRoutingReport shows the dry-run warning banner
+ok 22 - renderRoutingReport shows the dry-run warning banner
+  ---
+  duration_ms: 0.3995
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30993.273

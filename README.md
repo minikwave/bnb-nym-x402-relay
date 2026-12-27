@@ -1,16 +1,30 @@
 # x402 Mixnet Relay
 
-**[Launch interactive demo ↗](https://minikwave.github.io/bnb-nym-x402-relay/)** · [Source for this demo](demo/)
+**[Compare recorded trials](https://minikwave.github.io/bnb-nym-x402-relay/)** · **[Watch the two-minute demo](https://minikwave.github.io/bnb-nym-x402-relay/video/)** · [Four-part routing report](report/ROUTING_REPORT.md)
 
-A BNB Chain agent can request a price before deciding whether to pay. That first request already discloses a source address. This relay uses the Nym mixnet for BSC reads and unsigned API calls. It gives reviewers the timings and network checks behind each result.
+A BNB Chain agent reveals its IP address when it requests a price. This read-only relay sends BSC testnet queries and an unsigned x402 request through Nym. The merchant returns a price challenge. The agent stops before payment.
 
-Select a run to inspect the tunnel time, IP comparison, x402 challenge and BSC RPC. The web demo replays measurements without opening a new tunnel.
+**Five paired IP checks showed a different source address via Nym.** The median echo took **332 ms directly** and **11.414 s through Nym**. Only the final configuration passed every check, in **3 of 3** attempts. Across the entire experiment, **3 of 18** attempts passed.
 
-**[Evidence replay](demo/replay.html) · [Four-part routing report](report/ROUTING_REPORT.md) · [Two-minute script](docs/DEMO.md)**
+## Compare five flows · 27 December 2026
 
-## What worked on 27 December 2026
+Each row includes only trials where the same request succeeded both directly and through Nym. The two columns are medians for that row’s matched trials. Setup is timed separately. A valid HTTP 402 is the intended result of an unsigned price check.
 
-In 18 attempts across six configurations, 16 tunnels reached ready. We recorded 5 paired GET 200 and x402 challenges with a changed source IP. The final configuration passed every check in 3 of 3 runs. In F1, viem read BSC testnet block 150881549 and the catalog listed 53 tools. Earlier runs show intermittent setup and application failures.
+| Request | Pairs | Direct median | Nym median | Trials |
+|---|---:|---:|---:|---|
+| IP echo | 5 | 332 ms | 11,414 ms | A2, B2, F1–F3 |
+| x402 challenge | 5 | 384 ms | 22,002 ms | A2, B2, F1–F3 |
+| BSC chain ID | 3 | 342 ms | 37,189 ms | F1–F3 |
+| BSC block number | 3 | 87 ms | 1,035 ms | F1–F3 |
+| Merchant catalog | 4 | 397 ms | 43,169 ms | A2, F1–F3 |
+
+Open **Compare medians** in the [browser replay](demo/replay.html). The table spans all six configurations. Select **B1**, **B2** and **F1** to compare the underlying trials. Each selection links to its redacted JSON. The replay uses saved measurements and opens no new tunnel.
+
+## What changed between trials
+
+- **B1 · setup failed.** Two WebSockets opened, but the tunnel never became ready. Across all configurations, 16 of 18 tunnels reached the application phase.
+- **B2 · partial success.** The echo and x402 challenge worked. The BSC chain check timed out, so the relay skipped the block read. Only five trials returned both an echo and a verified price challenge.
+- **F1–F3 · full passes.** We requested entry 2031 and exit 3320, used the official testnet RPC, ran independent requests concurrently and extended the DNS timeout to 20 seconds. In F1, viem read BSC testnet block 150881549 and the merchant catalog listed 53 tools. Several settings changed together, so the experiment cannot attribute success to one change.
 
 **Final batch F** · [Log](report/smoke-2026-12-27T07-50-04-068Z/live.log) · [Summary](report/smoke-2026-12-27T07-50-04-068Z/summary.json)
 
@@ -20,13 +34,11 @@ In 18 attempts across six configurations, 16 tunnels reached ready. We recorded 
 | [F2](report/smoke-2026-12-27T07-50-04-068Z/run-2.json) | 2,009 | 7,630 | 11,414 | 20,862 | Yes | 150881805 |
 | [F3](report/smoke-2026-12-27T07-50-04-068Z/run-3.json) | 1,866 | 7,365 | 10,883 | 25,369 | Yes | 150881943 |
 
-Earlier runs A2 and B2 also captured a GET 200 and an unsigned 402 response. The testnet RPC did not respond through those tunnels.
-
-Across F1–F3, median setup took **7,630 ms**. The echo GET took **11,414 ms** over Nym and **334 ms** directly. The unsigned x402 request took **25,369 ms** over Nym and **421 ms** directly. This sample uses one preferred entry and exit, longer timeouts, concurrent requests and BNB Chain's official testnet RPC. The measurements cannot isolate the effect of any single change.
+Median setup time was **7,630 ms** for F1–F3 and **10,193 ms** for all 16 ready tunnels. The first request can include DNS, TCP and TLS setup. The paired timings describe a small sample and do not predict future availability.
 
 Numbers are milliseconds from independent cold starts on Windows x64 using Node 24.22.3, @nymproject/mix-fetch 3.1.2 and @nymproject/mix-tunnel 0.3.7. The first batch used setup socket events. Later batches also recorded WebSocket open events on port 9001. A socket opening alone does not establish a functioning tunnel. The [full attempt table](report/ROUTING_REPORT.md#2-source-ip-and-per-run-evidence) keeps the failures and the direct comparisons.
 
-The merchant's first offer advertised `exact`, `eip155:8453`, and `2000` atomic units. This is a Base quote. The BNB integration uses BSC testnet chain 97 for read-only RPCs. We sent no payment and received no transaction hash. The original 14 tests and five additional checks passed in the [test log](report/tests.txt).
+The merchant's first offer advertised `exact`, `eip155:8453`, and `2000` atomic units. This is a Base quote. The BNB integration uses BSC testnet chain 97 for read-only RPCs. We sent no payment and received no transaction hash. The [release suite](report/release.tap) passed all 22 tests. The [initial test log](report/tests.txt) covers 19 checks. The [three replay tests](tests/replay.test.mjs) also verify matched medians against raw trial data, reject incomplete pairs and exercise the trial selector.
 
 ## Architecture
 

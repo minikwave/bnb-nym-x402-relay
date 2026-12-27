@@ -4,8 +4,52 @@ const flows=['GET · IP echo','POST · x402','BSC · Chain ID','BSC · Block','G
 const pair=r=>r.mix[0]?.ok&&r.mix[1]?.ok&&r.header;
 const score=r=>100*Number(r.pass)+20*Number(!!pair(r))+r.mix.filter(f=>f?.ok).length;
 const ms=x=>x==null?'—':x.toLocaleString('en-US')+' ms';
-const count=fn=>measurements.filter(fn).length;
-el('aggregate').textContent=measurements.length+' trials across all configurations  ·  '+count(r=>r.setup!=null)+' tunnels ready  ·  '+count(pair)+' with both GET 200 and valid x402  ·  '+count(r=>r.pass)+' full passes';
+function median(values) {
+  if (!values.length) return null;
+  const nums = [...values].sort((a,b) => a-b);
+  const mid = Math.floor(nums.length / 2);
+  return nums.length % 2 ? nums[mid] : Math.round((nums[mid-1] + nums[mid]) / 2);
+}
+function pairedTimings(runs,index) {
+  const pairs = runs.filter(r => [r.direct[index],r.mix[index]].every(
+    f => f?.ok && Number.isFinite(f.ms)
+  ));
+  return {
+    ids: pairs.map(r => r.id),
+    direct: median(pairs.map(r => r.direct[index].ms)),
+    nym: median(pairs.map(r => r.mix[index].ms))
+  };
+}
+const group = r => r.id.replace(/\d+$/, '');
+const finalBatch = measurements.filter(r => group(r) === 'F');
+const paired = measurements.filter(r => pair(r) && r.ipChanged);
+el('aggregate').textContent = [
+  measurements.length+' trials',
+  new Set(measurements.map(group)).size+' configurations',
+  measurements.filter(r => r.setup != null).length+' tunnels ready',
+  paired.length+' GET + x402 with a changed IP',
+  'Batch F passed '+finalBatch.filter(r => r.pass).length+'/'+finalBatch.length
+].join('  ·  ');
+const keys = ['echo','x402','chain','block','catalog'];
+for (const [i,label] of flows.entries()) {
+  const {ids,direct,nym} = pairedTimings(measurements,i);
+  if (i === 0) {
+    const via = nym == null ? '—' : (nym / 1000).toFixed(3)+' s';
+    el('echo-summary').textContent = 'IP check  ·  '+ids.length+' pairs  ·  '+ms(direct)+' direct  /  '+via+' via Nym';
+  }
+  const row = document.createElement('tr');
+  row.id = 'median-'+keys[i];
+  const heading = document.createElement('th');
+  heading.scope = 'row';
+  heading.textContent = label;
+  row.appendChild(heading);
+  for (const value of [ids.length,ms(direct),ms(nym),ids.join(', ') || '—']) {
+    const cell = document.createElement('td');
+    cell.textContent = value;
+    row.appendChild(cell);
+  }
+  el('median-rows').appendChild(row);
+}
 for(const [i,r] of measurements.entries()){
   const opt=document.createElement('option');
   opt.value=String(i);
@@ -17,7 +61,7 @@ function show(r){
   text('time',ms(r.setup),r.setup!=null);
   text('ws',r.opened==null?'Socket observation only':r.opened+' WSS opens on port 9001');
   text('source',r.ipChanged==null?'Unknown':r.ipChanged?'Yes':'No',r.ipChanged);
-  text('bypass',r.bypass,r.bypass==='PASS');
+  text('bypass',r.setup == null ? 'No test' : r.bypass,r.setup == null ? null : r.bypass==='PASS');
   text('verdict',r.pass?'Passed':'Incomplete',r.pass);
   text('clock',r.when?r.when.slice(0,19).replace('T',' ')+' UTC':'No timestamp');
   el('rows').replaceChildren();

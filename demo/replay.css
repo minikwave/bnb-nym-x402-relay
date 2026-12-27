@@ -14,3 +14,19 @@ th,td{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}th{color:
 @media(max-width:910px){.columns{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats>div{padding:13px}.stats>div:nth-child(-n+2){border-bottom:1px solid var(--line)}.stats>div:nth-child(2){border-right:0}.stats b{font-size:23px}.panel{padding:16px}.brand{font-size:16px}.chip{font-size:10px}.top>div,select{width:100%}}
 @media(max-width:590px){td span{display:block;min-width:0}th,td,td:not(:first-child){font-size:13px}.stats small{font-size:11px}.stats span{font-size:13px}.stats b{font-size:20px}}
 footer .repo-link{color:inherit;display:inline-flex;align-items:center;white-space:nowrap;text-underline-offset:3px;text-decoration:underline;font-size:inherit;margin:0}footer .repo-link:hover{opacity:.8}
+.actions{display:flex;gap:20px;align-items:center}.actions a{margin:0;text-underline-offset:4px}
+#aggregate{margin:10px 0 14px}
+#latency{margin:0 0 16px;background:#12272a;border:1px solid #316555;border-radius:10px}
+#compare{cursor:pointer;color:var(--teal);font-size:16px;font-weight:600;padding:12px 18px}
+#compare:hover{color:white}
+.prompt{float:right;font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+details[open] .prompt{visibility:hidden}
+.evidence{padding:0 18px 15px}
+.evidence td,.evidence th{padding:6px 0;white-space:nowrap}
+.evidence th[scope=row]{color:var(--ink);font-weight:500;font-size:15px}
+.evidence td:nth-child(4){color:var(--teal)}
+.evidence td:last-child{color:var(--sub)}
+.evidence p{margin:11px 0 0;font-size:14px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media(max-width:750px){.prompt,.evidence :is(th,td):nth-child(5){display:none}#compare{font-size:14px;padding:12px}.evidence{padding:0 12px 13px}.evidence p{font-size:13px}.evidence th[scope=row],.evidence th,.evidence td:not(:first-child){font-size:12px}.evidence th[scope=row]{white-space:normal}.evidence td{padding-left:5px}}
+@media(max-width:480px){.actions{gap:10px}.actions a{font-size:13px}.actions .chip{display:none}.top{margin-top:16px}header .wrap{min-height:55px}.over{font-size:11px}#aggregate{font-size:14px}#compare{font-size:13px}}
