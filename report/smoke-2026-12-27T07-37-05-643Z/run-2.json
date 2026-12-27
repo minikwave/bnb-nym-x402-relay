@@ -1,0 +1,189 @@
+{
+  "startedUTC": "2026-12-27T07:39:07.611Z",
+  "env": {
+    "node": "24.22.3",
+    "os": "win32",
+    "mixFetch": "3.1.2",
+    "mixTunnel": "0.3.7"
+  },
+  "endpoints": {
+    "echo": "https://api.ipify.org?format=json",
+    "x402": "https://dofarmin-x402-production.up.railway.app/v1/json-repair",
+    "bsc97": "https://bsc-testnet-rpc.publicnode.com",
+    "catalog": "https://dofarmin-x402-production.up.railway.app/catalog"
+  },
+  "limits": {
+    "setupMs": 90000,
+    "mixMs": 45000,
+    "directMs": 12000
+  },
+  "tunnel": {
+    "state": "ready",
+    "readyMs": 10588
+  },
+  "mix": {
+    "echo": {
+      "ok": true,
+      "status": 200,
+      "ms": 14081
+    },
+    "x402": {
+      "status": 402,
+      "ok": true,
+      "ms": 8571,
+      "paymentRequired": {
+        "present": true,
+        "valid": true,
+        "bytes": 1908,
+        "sha256": "dcf7cf0933c8bd2dfd3d3b8eff3d358e48c47bc769ee979069053e542482f2dc",
+        "version": 2,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      },
+      "paymentSent": false
+    },
+    "chain": {
+      "status": 0,
+      "ms": 22022,
+      "ok": false,
+      "id": null
+    },
+    "block": {
+      "ok": false,
+      "number": null,
+      "ms": 0
+    },
+    "catalog": {
+      "ok": true,
+      "ms": 8583,
+      "status": 200,
+      "tools": 53
+    }
+  },
+  "direct": {
+    "echo": {
+      "ok": true,
+      "status": 200,
+      "ms": 255
+    },
+    "x402": {
+      "status": 402,
+      "ok": true,
+      "ms": 368,
+      "paymentRequired": {
+        "present": true,
+        "valid": true,
+        "bytes": 1908,
+        "sha256": "dcf7cf0933c8bd2dfd3d3b8eff3d358e48c47bc769ee979069053e542482f2dc",
+        "version": 2,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      },
+      "paymentSent": false
+    },
+    "chain": {
+      "status": 200,
+      "ms": 147,
+      "ok": true,
+      "id": 97
+    },
+    "block": {
+      "ok": true,
+      "number": "150880095",
+      "ms": 149
+    },
+    "catalog": {
+      "ok": true,
+      "ms": 139,
+      "status": 200,
+      "tools": 53
+    }
+  },
+  "source": {
+    "service": "https://api.ipify.org?format=json",
+    "differ": true,
+    "directRedacted": "203.0.113.7",
+    "mixRedacted": "198.51.100.24",
+    "matchedNymExitNode": 3320
+  },
+  "sockets": {
+    "mechanism": "node:diagnostics_channel net.client.socket",
+    "started": true,
+    "subscribed": false,
+    "ranToCompletion": true,
+    "byPhase": {
+      "setup": 5,
+      "app": 0,
+      "baseline": 4
+    },
+    "connections": [
+      {
+        "phase": "setup",
+        "host": "validator.nymtech.net",
+        "port": 443
+      },
+      {
+        "phase": "setup",
+        "host": "nym-gateway.nodes.guru",
+        "port": 9001
+      },
+      {
+        "phase": "setup",
+        "host": "validator.nymtech.net",
+        "port": 443
+      },
+      {
+        "phase": "setup",
+        "host": "validator.nymtech.net",
+        "port": 443
+      },
+      {
+        "phase": "setup",
+        "host": "nym-gateway.nodes.guru",
+        "port": 9001
+      },
+      {
+        "phase": "baseline",
+        "host": "api.ipify.org",
+        "port": 443
+      },
+      {
+        "phase": "baseline",
+        "host": "dofarmin-x402-production.up.railway.app",
+        "port": 443
+      },
+      {
+        "phase": "baseline",
+        "host": "bsc-testnet-rpc.publicnode.com",
+        "port": 443
+      },
+      {
+        "phase": "baseline",
+        "host": "bsc-testnet-rpc.publicnode.com",
+        "port": 443
+      }
+    ],
+    "tunnelHosts": [
+      "validator.nymtech.net",
+      "nym-gateway.nodes.guru"
+    ],
+    "tunnelHostsIncludeNymApi": true,
+    "appHosts": [],
+    "bypassHosts": [],
+    "result": "PASS",
+    "limits": [
+      "It sees new TCP connections only. A leaked request that reuses an idle keep-alive socket to a host the baseline already contacted can go unseen; the direct baseline requests are therefore made after the app flows (phase \"baseline\", ignored).",
+      "It sees no UDP: QUIC and operating-system DNS lookups do not show. The app has no QUIC or raw-UDP flows.",
+      "It allows the tunnel hosts (the nym-api and the entry gateway) in every phase; a direct app request to those hosts would not be reported.",
+      "It sees one thread: worker threads and child processes have their own channels. The relay runs its network code on the main thread.",
+      "It detects, but does not stop: the request has left when the check records it. Node.js has no in-process equivalent of Content Security Policy. A bypass fails the run."
+    ]
+  },
+  "pass": false,
+  "wss9001": true,
+  "finishedUTC": "2026-12-27T07:40:12.536Z"
+}
