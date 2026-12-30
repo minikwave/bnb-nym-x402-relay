@@ -4,7 +4,21 @@
 
 A BNB Chain agent reveals its IP address when it requests a price. This read-only relay sends BSC testnet queries and an unsigned x402 request through Nym. The merchant returns a price challenge. The agent stops before payment.
 
-**Five paired IP checks showed a different source address via Nym.** The median echo took **332 ms directly** and **11.414 s through Nym**. Only the final configuration passed every check, in **3 of 3** attempts. Across the entire experiment, **3 of 18** attempts passed.
+**Five paired IP checks showed a different source address via Nym.** The median echo took **332 ms directly** and **11.414 s through Nym**. Only the final configuration passed every check, in **3 of 3** attempts. Across the original six configurations, **3 of 18** attempts passed.
+
+## Independent follow-up · 30 December 2026 UTC
+
+[Local test run · 31/31 passed](report/integration-tests.txt) with Node.js 24.22.3.
+
+A fresh client using the same profile passed all five flows. The [follow-up JSON](report/smoke-2026-12-30T15-47-03-538Z/run-1.json) and [log](report/smoke-2026-12-30T15-47-03-538Z/live.log) are separate from the original 18 trials and replay.
+
+| WSS 9001 | Tunnel ready | IP echo 200 | x402 challenge 402 | BSC testnet via Nym | Catalog |
+|---:|---:|---:|---:|---|---:|
+| 2,196 ms | 8,912 ms | 9,338 ms | 14,400 ms | [151519800](https://testnet.bscscan.com/block/151519800) | 69 tools |
+
+The two paths returned identical payment header digests. The recorded IP comparison changed, and the observer recorded zero new application-phase TCP connections. We stopped at the unsigned challenge. The offer was on Base. The block reads were on BSC testnet.
+
+Run `node scripts/audit-batch.mjs` offline to compare WSS events, socket phases, the recorded IP result, HTTP statuses, price fields and all eight block heights for F1–F3 plus the follow-up. Add `--live` to check the [saved hashes and timestamps](report/bsc-headers.json) again through a [second BSC endpoint](https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/). Each block time must fall within its trial window with five seconds of clock tolerance. The second endpoint corroborates historical blocks only. It cannot attest to the network path, recover redacted addresses or authenticate the local logs. The observer has the [limits described in the routing report](report/ROUTING_REPORT.md).
 
 ## Compare five flows · 27 December 2026
 
