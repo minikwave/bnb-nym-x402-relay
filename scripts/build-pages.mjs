@@ -1,6 +1,8 @@
 // Run at the repository root. Only the browser assets and public examples are copied.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import assert from 'node:assert/strict';
+import { build } from '../demo/build-replay.mjs';
 const out = 'site';
 if (existsSync(out)) throw new Error('Use a fresh checkout or move the existing site directory first.');
 const read = file => readFileSync(file, 'utf8');
@@ -12,11 +14,22 @@ function emit(path, content) {
 function forWeb(file) {
   return read('demo/' + file).replaceAll('../report/', './report/').replaceAll('../evidence/', './evidence/');
 }
+const {rows:runs, evidence} = build();
+for (const [name, variable, expected] of [['measurements', 'measurements', runs], ['follow-up', 'evidence', evidence]]) {
+  const generated = read('demo/' + name + '.js').trim();
+  const prefix = 'const ' + variable + ' = ';
+  assert.ok(generated.startsWith(prefix) && generated.endsWith(';'));
+  assert.deepEqual(JSON.parse(generated.slice(prefix.length, -1)), expected, 'Rebuild with node demo/build-replay.mjs');
+}
+// Only the reviewed one-line follow-up summary is published. No wildcard log copying.
+const log = read(evidence.log.slice(3));
+assert.match(log.trim(), /^1 [0-9TZ.:-]+ ready_ms=\d+ wss9001=true GET=200 get_ms=\d+ POST=402 header=true BSC97=\d+ PASS$/);
 emit('.nojekyll', '');
 emit('index.html', forWeb('replay.html'));
-for (const asset of ['measurements.js', 'replay.js', 'replay.css']) emit(asset, forWeb(asset));
-const runs = JSON.parse(read('demo/measurements.js').replace(/^const measurements = /, '').trim().replace(/;$/, ''));
-for (const {src} of runs) {
+for (const asset of ['measurements.js', 'follow-up.js', 'replay.js', 'replay.css']) emit(asset, forWeb(asset));
+emit(evidence.log.slice(3), log);
+emit(evidence.headers.slice(3), read(evidence.headers.slice(3)));
+for (const {src} of [...runs,evidence.repeat]) {
   if (!/^\.\.\/report\/smoke-[0-9TZ-]+\/run-[0-9]+\.json$/.test(src)) throw new Error('Unexpected report path');
   const path = src.slice(3);
   const json = read(path);

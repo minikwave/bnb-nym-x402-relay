@@ -6,15 +6,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>x402 Mixnet Relay · Routing evidence</title>
 <link rel="stylesheet" href="replay.css">
-<script defer src="measurements.js"></script><script defer src="replay.js"></script>
+<script defer src="measurements.js"></script><script defer src="follow-up.js"></script><script defer src="replay.js"></script>
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><i></i> x402 Mixnet Relay</div><div class="actions"><a href="https://minikwave.github.io/bnb-nym-x402-relay/video/" id="video">Watch 2 min ↗</a><div class="chip">OFFLINE REPLAY</div></div></div></header>
 <main class="wrap">
 <div class="line top">
   <div><div class="over">NYM &nbsp; / &nbsp; BSC TESTNET</div><h1>Did the request get through?</h1></div>
-  <div><label for="trial">Recorded trial</label><select id="trial"></select></div>
+  <div id="chooser"><label for="trial">Recorded trial</label><select id="trial"></select></div>
 </div>
+<nav aria-label="Recorded evidence">
+  <a id="nav-original" href="#original">Original 18</a>
+  <a id="nav-follow-up" href="#follow-up">Dec 30 follow-up</a>
+  <a id="nav-blocks" href="#blocks">8 BSC headers</a>
+</nav>
+<div id="runs">
+<div id="original-summary">
 <p id="aggregate"></p>
 <details id="latency">
 <summary id="compare"><span id="echo-summary"></span><span class="prompt">Compare medians</span></summary>
@@ -27,6 +34,11 @@
 <p id="configs">B1 stopped during setup. B2 reached the merchant but its chain check timed out. F used the official RPC, preferred nodes, concurrent requests and longer timeouts. These trials cannot isolate one cause.</p>
 </div>
 </details>
+</div>
+<div class="repeat-note" id="repeat-summary" hidden>
+  <p><strong>Dec 30, 2026 · One repeat of configuration F</strong><br>Excluded from the original 18 trials and all medians.</p>
+  <a id="live-log" target="_blank" rel="noopener noreferrer">Open run log ↗</a>
+</div>
 <section aria-live="polite">
 <div class="stats">
   <div><span>Tunnel ready</span><b id="time"></b><small id="ws"></small></div>
@@ -43,9 +55,22 @@
 <div class="panel side"><div class="over">UNPAID REQUEST</div>
 <h2 id="offer"></h2><p id="explain"></p><span id="network"></span>
 <code id="hash"></code><p id="same"></p>
-<a id="raw">Inspect trial JSON ↗</a>
+<a id="raw" target="_blank" rel="noopener noreferrer">Inspect trial JSON ↗</a>
 </div>
 </div>
+</section>
+</div>
+<section class="panel block-panel" id="block-panel" hidden>
+  <div class="line">
+    <div><div class="over">BSC TESTNET &nbsp; / &nbsp; CHAIN 97</div><h2>Four trials, two routes each</h2></div>
+    <a id="header-log" target="_blank" rel="noopener noreferrer">Open header JSON ↗</a>
+  </div>
+  <p id="block-context"></p>
+  <table aria-label="Saved BSC testnet headers">
+    <thead><tr><th scope="col">Trial JSON</th><th scope="col">Route</th><th scope="col">BscScan</th><th scope="col">Time (UTC)</th><th scope="col">Block hash</th></tr></thead>
+    <tbody id="header-rows"></tbody>
+  </table>
+  <p>These are block lookups. No transaction was sent. The x402 offer quoted Base separately.</p>
 </section>
 <footer>Captured by the Node relay. Playback makes no API calls. The x402 challenge and the BSC testnet RPC are separate checks. · <a class="repo-link" href="https://github.com/minikwave/bnb-nym-x402-relay" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></footer>
 </main>

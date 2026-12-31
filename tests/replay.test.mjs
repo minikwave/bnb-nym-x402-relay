@@ -3,9 +3,11 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { median } from '../src/report.mjs';
+import { build } from '../demo/build-replay.mjs';
 
 const read = name => readFileSync(new URL('../demo/' + name, import.meta.url), 'utf8');
 const captures = JSON.parse(read('measurements.js').replace(/^const measurements = /, '').trim().replace(/;$/, ''));
+const evidence = JSON.parse(read('follow-up.js').replace(/^const evidence = /, '').trim().replace(/;$/, ''));
 // Pin the published cohorts so additional smoke runs can be explored locally.
 const published = captures.filter(r => /^[A-F][1-3]$/.test(r.id));
 const getRaw = r => JSON.parse(read(r.src));
@@ -15,6 +17,7 @@ function replay() {
   const elements = new Map();
   const createElement = () => ({
     children: [],
+    setAttribute(name,value) { this[name] = value; },
     appendChild(child) { this.children.push(child); },
     replaceChildren() { this.children = []; }
   });
@@ -22,10 +25,11 @@ function replay() {
     if (!elements.has(id)) elements.set(id, createElement());
     return elements.get(id);
   }
+  const window = { location:{ hash:'' }, addEventListener(name,handler) { this[name]=handler; } };
   const compare = runInNewContext(read('replay.js') + '\npairedTimings', {
-    measurements:published, document:{ createElement, getElementById }
+    measurements:published, evidence, window, document:{ createElement, getElementById }
   });
-  return { compare, el:getElementById };
+  return { compare, el:getElementById, navigate(hash) { window.location.hash=hash; window.hashchange(); } };
 }
 
 test('The five latency rows use exactly the same trial pairs as the routing report', () => {
@@ -77,5 +81,56 @@ test('Trial navigation distinguishes setup failure, partial success and a full p
     assert.equal(el('rows').children[2].children[1].textContent,bsc);
     assert.equal(el('verdict').textContent,verdict);
     assert.equal(el('echo-summary').textContent,before);
+  }
+});
+
+test('Published cohorts and the follow-up are rebuilt independently from the saved runs', () => {
+  assert.equal(captures.length, 18);
+  assert.equal(evidence.repeat.id, 'Follow-up');
+  assert.ok(!captures.some(r=>r.src===evidence.repeat.src));
+  assert.deepEqual(build(), {rows:captures,evidence});
+  assert.match(read(evidence.log), /ready_ms=8912 .* BSC97=151519800 PASS/);
+});
+
+test('Follow-up navigation preserves the original selection and paired medians', () => {
+  const {el,navigate}=replay();
+  const before=el('echo-summary').textContent;
+  el('trial').value=String(published.findIndex(r=>r.id==='B1'));
+  el('trial').onchange();
+  navigate('#follow-up');
+  assert.equal(el('nav-follow-up')['aria-current'],'true');
+  assert.ok(el('chooser').hidden && el('original-summary').hidden);
+  assert.equal(el('repeat-summary').hidden,false);
+  assert.equal(el('raw').href,evidence.repeat.src);
+  assert.equal(el('live-log').href,evidence.log);
+  assert.match(el('ws').textContent,/2,196 ms/);
+  assert.equal(el('time').textContent,'8,912 ms');
+  assert.equal(el('verdict').textContent,'Passed');
+  assert.equal(el('rows').children[0].children[1].children[0].textContent,'9,338 ms');
+  assert.equal(el('rows').children[1].children[1].children[0].textContent,'14,400 ms');
+  navigate('#original');
+  assert.equal(el('verdict').textContent,'Incomplete');
+  assert.equal(el('echo-summary').textContent,before);
+  assert.equal(el('raw').href,published.find(r=>r.id==='B1').src);
+});
+
+test('Each of the eight block headers links to its original trial and matching BscScan height',()=>{
+  const {el,navigate}=replay();
+  navigate('#blocks');
+  assert.ok(el('runs').hidden && !el('block-panel').hidden);
+  assert.equal(el('header-log').href,evidence.headers);
+  const rows=el('header-rows').children;
+  const headers=JSON.parse(read(evidence.headers));
+  assert.equal(rows.length,8);
+  for (const [index,row] of rows.entries()) {
+    const block=headers.blocks[index];
+    const run=[...published.slice(-3),evidence.repeat][Math.floor(index/2)];
+    const cells=row.children;
+    assert.equal(cells[0].children[0].href,run.src);
+    assert.equal(cells[1].textContent,index%2?'Direct':'Nym');
+    assert.equal(cells[2].children[0].href,block.explorer);
+    assert.equal(cells[3].textContent,block.utc.slice(5,19).replace('T',' '));
+    assert.equal(cells[4].textContent,block.hash);
+    assert.equal(getRaw(run)[index%2?'direct':'mix'].block.number,String(block.height));
   }
 });

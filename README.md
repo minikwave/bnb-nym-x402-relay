@@ -4,6 +4,14 @@
 
 A BNB Chain agent reveals its IP address when it requests a price. This read-only relay sends BSC testnet queries and an unsigned x402 request through Nym. The merchant returns a price challenge. The agent stops before payment.
 
+## Recheck the relay offline
+
+Open [demo/replay.html](demo/replay.html) in a local checkout. Choose **Original 18**, **Dec 30 follow-up** or **8 BSC headers**. The first view keeps all six configurations and the original denominators. The second shows a new client with the final configuration. The last pairs the four successful Nym block reads with the four direct reads and links each row to its capture. It does not open a tunnel.
+
+- `node scripts/audit-batch.mjs` checks the saved routing measurements and block times. Add `--live` to compare the block hashes with a second BSC endpoint.
+- `node demo/build-replay.mjs` regenerates the reviewed browser data. The site builder checks the files against the recorded inputs.
+- [Local tests · 34 passed](report/review-tests.txt). The video and existing hosted page predate these review controls.
+
 **Five paired IP checks showed a different source address via Nym.** The median echo took **332 ms directly** and **11.414 s through Nym**. Only the final configuration passed every check, in **3 of 3** attempts. Across the original six configurations, **3 of 18** attempts passed.
 
 ## Independent follow-up · 30 December 2026 UTC
