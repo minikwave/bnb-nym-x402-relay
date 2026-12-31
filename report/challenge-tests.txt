@@ -1,0 +1,43 @@
+Node 24.22.3 · Windows x64
+node --test tests/audit-batch.test.mjs tests/replay.test.mjs tests/bypass-check.test.mjs
+
+✔ three recorded F trials plus a separate follow-up match all eight BSC heights (4.235ms)
+✔ reject a missing WSS handshake even when the recorded pass flag is true (4.2344ms)
+✔ reject an extra socket in the application phase even when the recorded pass flag is true (3.1997ms)
+✔ reject a mismatched price challenge even when the recorded pass flag is true (2.807ms)
+✔ reject a payment attempt even when the recorded pass flag is true (1.9807ms)
+✔ reject a wrong chain ID even when the recorded pass flag is true (2.1301ms)
+✔ reject a misleading explorer link even when the recorded pass flag is true (2.0671ms)
+✔ reject a mismatched block even when the recorded pass flag is true (1.6668ms)
+✔ reject a block from outside the sample window even when the recorded pass flag is true (1.6348ms)
+✔ reject an unchanged source even when the recorded pass flag is true (2.5776ms)
+✔ the complete x402 audit separates paired, direct-only and unattempted calls (8.1867ms)
+✔ the original partial trial A2 rejects two matching but substituted header digests (7.8202ms)
+✔ the original partial trial A2 rejects two matching offers using a different asset (7.7365ms)
+✔ the original partial trial A2 rejects a BSC label on a Base price (8.1348ms)
+✔ the original partial trial A2 rejects a report containing a raw challenge (6.8694ms)
+✔ the original partial trial A2 rejects a different merchant path on the same host (6.3606ms)
+✔ the original partial trial A2 rejects a different merchant baseline port (4.8072ms)
+✔ the original partial trial A2 rejects an inconsistent socket count (4.481ms)
+✔ a direct challenge alone cannot turn a failed Nym response into a pair (4.5104ms)
+✔ a failed setup cannot be used to hide a payment attempt (4.7535ms)
+✔ a trial cannot be counted twice under different filenames (5.2394ms)
+✔ nodeSupportsBypassCheck: 22.17+ / 24.2+ / 25+ (2.0897ms)
+✔ bypass check: app connections only to tunnel hosts -> PASS (22.1138ms)
+✔ bypass check: an app connection to another host -> FAIL and the host is named (12.0047ms)
+✔ bypass check: baseline-phase connections are ignored (5.6523ms)
+✔ bypass check: a check that never subscribed FAILs (0.3767ms)
+✔ The five latency rows use exactly the same trial pairs as the routing report (27.5268ms)
+✔ Pairing drops both timings when a route fails or has no measured duration (1.3761ms)
+✔ Trial navigation distinguishes setup failure, partial success and a full pass (2.2861ms)
+✔ Published cohorts and the follow-up are rebuilt independently from the saved runs (13.4488ms)
+✔ Follow-up navigation preserves the original selection and paired medians (2.4989ms)
+✔ Each of the eight block headers links to its original trial and matching BscScan height (5.1336ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 255.7931

@@ -2,15 +2,8 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {batch, verify} from '../scripts/audit-batch.mjs';
+import {recordings, auditChallenges, verify} from '../scripts/audit-batch.mjs';
 
-// Pin the published sample. A fresh smoke run must never silently change the medians.
-const groups = [
-  'smoke-2026-12-27T07-37-05-643Z', 'smoke-2026-12-27T07-41-00-474Z',
-  'smoke-2026-12-27T07-42-41-044Z', 'smoke-2026-12-27T07-44-03-720Z',
-  'smoke-2026-12-27T07-47-22-822Z', batch,
-];
-const followUp='smoke-2026-12-30T15-47-03-538Z';
 const flows=['echo','x402','chain','block','catalog'];
 function select(raw) {
   return flows.map(k=>{
@@ -32,18 +25,16 @@ function summarize(r, id, file) {
 
 export function build(dir = fileURLToPath(new URL('../report/', import.meta.url))) {
   const load = file => JSON.parse(readFileSync(join(dir, file), 'utf8'));
-  const rows = groups.flatMap((folder, i) => [1,2,3].map(n => {
-    const file = folder+'/run-'+n+'.json';
-    return summarize(load(file), String.fromCharCode(65+i)+n, file);
-  }));
-  const file = followUp+'/run-1.json';
-  const repeat = load(file);
+  const cohort = recordings(load);
+  auditChallenges(cohort);
+  const rows = cohort.original.map(({raw,id,file}) => summarize(raw,id,file));
+  const {raw:repeat, file} = cohort.repeat;
   const proof = load('bsc-headers.json');
-  verify([...[1,2,3].map(n=>load(batch+'/run-'+n+'.json')), repeat], proof);
+  verify([...cohort.original.slice(-3).map(r => r.raw), repeat], proof);
   const evidence = {
     repeat:summarize(repeat, 'Follow-up', file),
     firstWssMs:Math.min(...repeat.opened.filter(o=>o.origin.endsWith(':9001')).map(o=>o.ms)),
-    log:'../report/'+followUp+'/live.log',
+    log:'../report/'+file.replace('run-1.json','live.log'),
     headers:'../report/bsc-headers.json',
     verifiedAt:proof.observedUTC,
     blocks:proof.blocks.map(({height,hash,utc})=>({height,hash,utc}))

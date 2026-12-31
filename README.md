@@ -8,11 +8,18 @@ A BNB Chain agent reveals its IP address when it requests a price. This read-onl
 
 Open [demo/replay.html](demo/replay.html) in a local checkout. Choose **Original 18**, **Dec 30 follow-up** or **8 BSC headers**. The first view keeps all six configurations and the original denominators. The second shows a new client with the final configuration. The last pairs the four successful Nym block reads with the four direct reads and links each row to its capture. It does not open a tunnel.
 
+- `node scripts/audit-batch.mjs --challenges` accounts for every published attempt with no installation or network access. The replay builder applies the same checks.
 - `node scripts/audit-batch.mjs` checks the saved routing measurements and block times. Add `--live` to compare the block hashes with a second BSC endpoint.
 - `node demo/build-replay.mjs` regenerates the reviewed browser data. The site builder checks the files against the recorded inputs.
-- [Local tests · 34 passed](report/review-tests.txt). The video and existing hosted page predate these review controls.
+- [Focused offline audit, replay and socket tests · 32 passed](report/challenge-tests.txt) · [Earlier full suite · 34 passed](report/review-tests.txt). The video and existing hosted page predate these review controls.
 
 **Five paired IP checks showed a different source address via Nym.** The median echo took **332 ms directly** and **11.414 s through Nym**. Only the final configuration passed every check, in **3 of 3** attempts. Across the original six configurations, **3 of 18** attempts passed.
+
+### Where did the other x402 attempts go?
+
+Of the 18 original trials, **5 returned matching challenges** on both paths (A2, B2, F1–F3), **11 returned a challenge only on the direct path**, and **2 failed during setup** (B1, D2). Only the five paired trials contribute to the x402 medians. The follow-up is a separate matched pair. Some configurations ran concurrently, so timings may reflect shared network load.
+
+The offline audit checks the recorded digest, byte count, price, network and token address against a fixed public offer. It also checks the merchant path, socket counts and absence of payment attempts. The raw header and payee were intentionally omitted. A reviewer can check consistency across these files but cannot recompute the digest from the public fields or authenticate the original merchant response.
 
 ## Independent follow-up · 30 December 2026 UTC
 
