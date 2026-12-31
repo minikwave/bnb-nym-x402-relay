@@ -59,7 +59,8 @@ for(const [i,r] of measurements.entries()){
 function text(id,s,good){el(id).textContent=s;el(id).className=good==null?'':good?'yes':'no'}
 function show(r){
   text('time',ms(r.setup),r.setup!=null);
-  text('ws',r.opened==null?'Socket observation only':r.opened+' WSS opens on port 9001');
+  text('ws',r===evidence.repeat?'WSS :9001 at '+ms(evidence.firstWssMs):
+    r.opened==null?'Socket observation only':r.opened+' WSS opens on port 9001');
   text('source',r.ipChanged==null?'Unknown':r.ipChanged?'Yes':'No',r.ipChanged);
   text('bypass',r.setup == null ? 'No test' : r.bypass,r.setup == null ? null : r.bypass==='PASS');
   text('verdict',r.pass?'Passed':'Incomplete',r.pass);
@@ -91,3 +92,58 @@ function show(r){
 el('trial').onchange=()=>show(measurements[Number(el('trial').value)]);
 const best=measurements.reduce((a,r)=>score(r)>score(a)?r:a);
 el('trial').value=String(measurements.indexOf(best));show(best);
+
+function external(label, href) {
+  const a = document.createElement('a');
+  a.textContent = label+' ↗';
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+function utcStamp(iso) {
+  return iso.slice(5,19).replace('T',' ');
+}
+function showHeaders() {
+  const runs = [...finalBatch, evidence.repeat];
+  el('header-log').href = evidence.headers;
+  el('block-context').textContent = 'F1–F3 were recorded on Dec 27. The follow-up ran on Dec 30. Headers were checked separately on '+
+    evidence.verifiedAt.slice(0,19).replace('T',' ')+' UTC.';
+  for (const [i, block] of evidence.blocks.entries()) {
+    const run = runs[Math.floor(i/2)];
+    const row = document.createElement('tr');
+    const trial = document.createElement('th');
+    trial.scope = 'row';
+    trial.appendChild(external(run.id, run.src));
+    row.appendChild(trial);
+    const route = document.createElement('td');
+    route.textContent = i%2 ? 'Direct' : 'Nym';
+    row.appendChild(route);
+    const height = document.createElement('td');
+    height.appendChild(external(block.height, 'https://testnet.bscscan.com/block/'+block.height));
+    row.appendChild(height);
+    const time = document.createElement('td');
+    time.textContent = utcStamp(block.utc);
+    row.appendChild(time);
+    const hash = document.createElement('td');
+    hash.textContent = block.hash;
+    row.appendChild(hash);
+    el('header-rows').appendChild(row);
+  }
+}
+function displayView(hash) {
+  const selected = ['#blocks','#follow-up'].includes(hash) ? hash.slice(1) : 'original';
+  for (const name of ['original','follow-up','blocks']) {
+    el('nav-'+name).setAttribute('aria-current', String(name===selected));
+  }
+  el('chooser').hidden = selected!=='original';
+  el('runs').hidden = selected==='blocks';
+  el('original-summary').hidden = selected!=='original';
+  el('repeat-summary').hidden = selected!=='follow-up';
+  el('block-panel').hidden = selected!=='blocks';
+  if (selected!=='blocks') show(selected==='follow-up' ? evidence.repeat : measurements[Number(el('trial').value)]);
+}
+el('live-log').href = evidence.log;
+showHeaders();
+displayView(window.location.hash);
+window.addEventListener('hashchange',()=>displayView(window.location.hash));
