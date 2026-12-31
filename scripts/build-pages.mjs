@@ -41,6 +41,9 @@ for (const {src} of [...runs,evidence.repeat]) {
 if (existsSync('video/demo.mp4')) {
   for (const name of ['index.html', 'player.js', 'style.css', 'poster.png', 'demo.mp4', 'captions.en.srt']) {
     const path = 'video/' + name;
-    emit(path, readFileSync(path));
+    const bytes = name === 'index.html'
+      ? read(path).replaceAll('../demo/replay.html', '../index.html')
+      : readFileSync(path);
+    emit(path, bytes);
   }
 }

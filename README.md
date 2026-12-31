@@ -11,7 +11,7 @@ Open [demo/replay.html](demo/replay.html) in a local checkout. Choose **Original
 - `node scripts/audit-batch.mjs --challenges` accounts for every published attempt with no installation or network access. The replay builder applies the same checks.
 - `node scripts/audit-batch.mjs` checks the saved routing measurements and block times. Add `--live` to compare the block hashes with a second BSC endpoint.
 - `node demo/build-replay.mjs` regenerates the reviewed browser data. The site builder checks the files against the recorded inputs.
-- [Focused offline audit, replay and socket tests · 32 passed](report/challenge-tests.txt) · [Earlier full suite · 34 passed](report/review-tests.txt). The video and existing hosted page predate these review controls.
+- [Focused offline audit, replay and socket tests · 32 passed](report/challenge-tests.txt) · [Earlier full suite · 34 passed](report/review-tests.txt). The [follow-up](https://minikwave.github.io/bnb-nym-x402-relay/#follow-up) and [eight headers](https://minikwave.github.io/bnb-nym-x402-relay/#blocks) have separate views in the hosted replay. [46 offline tests](report/release-31.txt) passed and the live comparison matched all eight recorded block hashes.
 
 **Five paired IP checks showed a different source address via Nym.** The median echo took **332 ms directly** and **11.414 s through Nym**. Only the final configuration passed every check, in **3 of 3** attempts. Across the original six configurations, **3 of 18** attempts passed.
 
