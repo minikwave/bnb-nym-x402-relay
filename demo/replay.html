@@ -6,19 +6,21 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>x402 Mixnet Relay · Routing evidence</title>
 <link rel="stylesheet" href="replay.css">
-<script defer src="measurements.js"></script><script defer src="follow-up.js"></script><script defer src="replay.js"></script>
+<script defer src="measurements.js"></script><script defer src="follow-up.js"></script>
+<script defer src="january.js"></script><script defer src="replay.js"></script>
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><i></i> x402 Mixnet Relay</div><div class="actions"><a href="https://minikwave.github.io/bnb-nym-x402-relay/video/" id="video">Watch 2 min ↗</a><div class="chip">OFFLINE REPLAY</div></div></div></header>
 <main class="wrap">
 <div class="line top">
-  <div><div class="over">NYM &nbsp; / &nbsp; BSC TESTNET</div><h1>Did the request get through?</h1></div>
+  <div><div class="over">NYM &nbsp; / &nbsp; BSC TESTNET<span id="january-date" hidden> &nbsp; / &nbsp; JAN 1, 2027</span></div><h1 id="title">Did the request get through?</h1></div>
   <div id="chooser"><label for="trial">Recorded trial</label><select id="trial"></select></div>
 </div>
 <nav aria-label="Recorded evidence">
   <a id="nav-original" href="#original">Original 18</a>
   <a id="nav-follow-up" href="#follow-up">Dec 30 follow-up</a>
   <a id="nav-blocks" href="#blocks">8 BSC headers</a>
+  <a id="nav-january" href="#january">Jan 1 recheck <span>Auto PASS</span></a>
 </nav>
 <div id="runs">
 <div id="original-summary">
@@ -72,8 +74,35 @@
   </table>
   <p>These are block lookups. No transaction was sent. The x402 offer quoted Base separately.</p>
 </section>
+<section id="january-panel" aria-label="January 1 recheck" hidden>
+  <div class="columns">
+    <div class="panel">
+      <table aria-label="Two Nym attempts on January 1, 2027">
+        <thead><tr>
+          <th scope="col"><strong>Via Nym</strong><span id="january-entry"></span></th>
+          <th scope="col"><span id="january-pinned"></span><b id="january-pinned-verdict"></b></th>
+          <th scope="col"><span>Auto exit · SDK</span><b id="january-auto-verdict"></b></th>
+        </tr></thead>
+        <tbody id="january-rows"></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <div class="over" id="january-network"></div>
+      <h2>HTTP 402 · Matched offer</h2>
+      <p id="january-offer"></p>
+      <code id="january-digest" aria-label="Saved SHA-256 digest"></code>
+      <h3>Direct controls</h3>
+      <table aria-label="Direct requests after each Nym attempt">
+        <thead><tr><th scope="col">Run</th><th scope="col">HTTP 402</th><th scope="col">BSC block</th></tr></thead>
+        <tbody id="january-controls"></tbody>
+      </table>
+      <a id="january-raw" target="_blank" rel="noopener noreferrer">Runs and block headers (JSON) ↗</a>
+    </div>
+  </div>
+  <p class="january-scope">These two runs are separate from the December trials and medians. They cannot establish why the preferred route timed out.</p>
+</section>
 <footer>Captured by the Node relay. Playback makes no API calls. The Base x402 challenge is separate from the BSC testnet RPC. The raw challenge was discarded, so only its saved fields and digest can be compared.
-  <div><a class="repo-link" href="https://github.com/minikwave/bnb-nym-x402-relay/tree/evidence/20261231-integration" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a> · <a class="repo-link" href="https://github.com/minikwave/bnb-nym-x402-relay/blob/2f7d9a6acc65e9ac4dd960191f8811f7d34da658/report/ROUTING_REPORT.md" target="_blank" rel="noopener noreferrer">Routing report ↗</a></div>
+  <div><a class="repo-link" href="https://github.com/minikwave/bnb-nym-x402-relay" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a> · <a class="repo-link" href="https://github.com/minikwave/bnb-nym-x402-relay/blob/main/report/ROUTING_REPORT.md" target="_blank" rel="noopener noreferrer">Routing report ↗</a></div>
 </footer>
 </main>
 </body>

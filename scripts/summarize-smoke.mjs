@@ -1,27 +1,22 @@
 #!/usr/bin/env node
-// Recompute a publishable report from finished smoke folders, with paired timings only.
-import { readFileSync, readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { join } from 'node:path';
+// Recompute a publishable report from the original 18 trials, with paired timings only.
+import { auditChallenges, recordings } from './audit-batch.mjs';
 import { median } from '../src/report.mjs';
 
-const root = fileURLToPath(new URL('../report', import.meta.url));
-const batches = readdirSync(root).filter(x => /^smoke-\d/.test(x)).sort();
+// The independent follow-up and later local runs must never change A–F.
+const captured = recordings();
+auditChallenges(captured);
 const records = [];
 const flows = { echo: 'GET ipify', x402: 'POST json-repair', chain: 'eth_chainId', block: 'viem getBlockNumber', catalog: 'GET catalog' };
 const commands = [];
-for (const [index, folder] of batches.entries()) {
-  const tag = String.fromCharCode(65 + index);
-  const runs = readdirSync(join(root,folder)).filter(x => /^run-\d+.json$/.test(x)).sort();
-  let first;
-  for (const file of runs) {
-    const r = JSON.parse(readFileSync(join(root, folder, file)));
-    if (!r.finishedUTC && !r.failure) throw Error('Still running: ' + folder + '/' + file);
-    first ??= r;
+for (const tag of 'ABCDEF') {
+  const runs = captured.original.filter(row => row.id[0] === tag);
+  const first = runs[0].raw;
+  const folder = runs[0].file.split('/')[0];
+  for (const { raw: r, id, file } of runs) {
     const paired = r.mix?.echo?.ok && r.mix?.x402?.ok && r.wss9001 && r.source?.differ && r.sockets?.result === 'PASS';
-    records.push({ tag: tag + file.match(/\d+/)[0], link: folder + '/' + file, r, paired });
+    records.push({ tag: id, link: file, r, paired });
   }
-  if (!first) continue;
   const official = first.endpoints.bsc97.includes('bnbchain.org');
   const pinned = first.preferredExit === 3320;
   const profile = !first.opened ? 'Initial SDK defaults. The setup observer recorded port 9001. No explicit WebSocket open event was collected.'

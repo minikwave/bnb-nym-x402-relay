@@ -13,6 +13,11 @@
     "report:dry": "node scripts/run-routing-report.mjs --mode=dry",
     "render": "node scripts/render-report.mjs",
     "test": "node --test tests/*.test.mjs",
+    "demo": "node scripts/build-local.mjs",
+    "audit:offline": "node scripts/audit-batch.mjs --challenges && node scripts/audit-batch.mjs",
+    "audit:blocks": "node scripts/audit-batch.mjs --live",
+    "smoke:one": "node scripts/check-node.mjs && node scripts/live-smoke.mjs --single --official-rpc --parallel --patient --fixed-entry --fixed-exit",
+    "smoke:auto": "node scripts/check-node.mjs && node scripts/live-smoke.mjs --single --official-rpc --parallel --patient --fixed-entry",
     "smoke": "node scripts/live-smoke.mjs",
     "relay": "node src/relay-server.mjs"
   },

@@ -131,17 +131,87 @@ function showHeaders() {
     el('header-rows').appendChild(row);
   }
 }
+function showJanuary() {
+  const {runs, entry, offer, src} = january;
+  text('january-entry', 'Preferred entry '+entry);
+  text('january-pinned', 'Preferred exit '+runs[0].exit);
+  el('january-network').textContent = 'X402 V'+offer.version+'  /  BASE  /  '+offer.network;
+  text('january-offer', 'The auto run and its direct control both quoted '+
+    Number(offer.amount).toLocaleString('en-US')+' atomic units. The saved SHA-256 digests match. No payment was signed or sent.');
+  text('january-digest', offer.sha256);
+  el('january-raw').href = src;
+  const blockLink = height => external(height, 'https://testnet.bscscan.com/block/'+height);
+  function rowWithLabel(label) {
+    const row = document.createElement('tr');
+    const heading = document.createElement('th');
+    heading.scope = 'row';
+    heading.textContent = label;
+    row.appendChild(heading);
+    return row;
+  }
+  const signals = [
+    ['First WSS · 9001', r => ms(r.firstWssMs)],
+    ['Tunnel ready', r => ms(r.readyMs)],
+    ['Source IP', r => r.ipChanged == null ? 'Unknown' : r.ipChanged ? 'Changed' : 'Same'],
+    ['New TCP sockets in app', r => r.appSockets]
+  ];
+  el('january-rows').replaceChildren();
+  for (const [label, read] of signals) {
+    const row = rowWithLabel(label);
+    for (const run of runs) {
+      const cell = document.createElement('td');
+      cell.textContent = read(run);
+      row.appendChild(cell);
+    }
+    el('january-rows').appendChild(row);
+  }
+  for (const [i,label] of flows.entries()) {
+    const row = rowWithLabel(label);
+    for (const run of runs) {
+      const f = run.mix[i];
+      const cell = document.createElement('td');
+      if (!f) cell.textContent = 'Skipped';
+      else {
+        cell.className = f.ok ? 'yes' : 'no';
+        if (i === 3 && f.ok) cell.appendChild(blockLink(f.detail));
+        else cell.textContent = f.ok ? (i === 4 ? f.detail+' tools' : f.detail ?? f.status) : f.detail;
+        const timing = document.createElement('span');
+        timing.textContent = ms(f.ms);
+        cell.appendChild(timing);
+      }
+      row.appendChild(cell);
+    }
+    el('january-rows').appendChild(row);
+  }
+  el('january-controls').replaceChildren();
+  for (const run of runs) {
+    const auto = run.exit === 'automatic';
+    text(auto ? 'january-auto-verdict' : 'january-pinned-verdict', run.pass ? 'PASS' : 'TIMEOUT', run.pass);
+    const row = rowWithLabel(auto ? 'Auto' : 'Exit '+run.exit);
+    const timing = document.createElement('td');
+    timing.textContent = ms(run.directMs);
+    row.appendChild(timing);
+    const height = document.createElement('td');
+    height.appendChild(blockLink(run.directBlock));
+    row.appendChild(height);
+    el('january-controls').appendChild(row);
+  }
+}
 function displayView(hash) {
-  const selected = ['#blocks','#follow-up'].includes(hash) ? hash.slice(1) : 'original';
-  for (const name of ['original','follow-up','blocks']) {
+  const selected = ['#blocks','#follow-up','#january'].includes(hash) ? hash.slice(1) : 'original';
+  for (const name of ['original','follow-up','blocks','january']) {
     el('nav-'+name).setAttribute('aria-current', String(name===selected));
   }
   el('chooser').hidden = selected!=='original';
-  el('runs').hidden = selected==='blocks';
+  el('runs').hidden = selected==='blocks' || selected==='january';
   el('original-summary').hidden = selected!=='original';
   el('repeat-summary').hidden = selected!=='follow-up';
   el('block-panel').hidden = selected!=='blocks';
-  if (selected!=='blocks') show(selected==='follow-up' ? evidence.repeat : measurements[Number(el('trial').value)]);
+  el('january-panel').hidden = selected!=='january';
+  el('january-date').hidden = selected!=='january';
+  text('title', selected==='january' ? 'One timeout, one pass' : 'Did the request get through?');
+  if (selected==='january') showJanuary();
+  else if (selected!=='blocks') show(selected==='follow-up' ? evidence.repeat : measurements[Number(el('trial').value)]);
 }
 el('live-log').href = evidence.log;
 showHeaders();
