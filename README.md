@@ -2,6 +2,8 @@
 
 **[Compare recorded trials](https://minikwave.github.io/bnb-nym-x402-relay/)** · **[Watch the two-minute demo](https://minikwave.github.io/bnb-nym-x402-relay/video/)** · [Four-part routing report](report/ROUTING_REPORT.md)
 
+A BNB Chain agent can ask for a price through Nym before deciding whether to pay. This demo compares unsigned x402 challenges and read-only BSC testnet calls over the mixnet and a direct connection.
+
 ## Reproduce with one checkout
 
 Use Node.js 24 LTS and npm. The commands work in PowerShell and POSIX shells. No wallet, API key, environment file or branch switch is required.
@@ -12,6 +14,7 @@ cd bnb-nym-x402-relay
 node scripts/build-local.mjs
 node scripts/audit-batch.mjs --challenges
 node scripts/audit-batch.mjs
+node scripts/audit-recheck.mjs
 ```
 
 **Offline replay.** Open `site/index.html`. Choose **Original 18**, **Dec 30 follow-up**, then **8 BSC headers**. **Watch 2 min** plays the included MP4 with English captions. The follow-up starts at 01:23 and the headers at 01:42. You can also open [the replay](demo/replay.html) and [the film](video/index.html) separately. The [chapter guide](docs/DEMO.md) describes each step.
@@ -26,19 +29,31 @@ The x402 merchant offered `2000` atomic units on Base (`eip155:8453`). BSC testn
 
 **Independent block check.** Run `node scripts/audit-batch.mjs --live` to compare all eight stored hashes and timestamps with a second BSC testnet RPC. This command only checks block history. It does not open a Nym tunnel or measure routing.
 
-**New Nym measurement.** A live trial contacts the public services through Nym and then directly as a control. The direct requests expose your IP to those services. The runner sends a fixed unsigned request, stops at HTTP 402 and reads only BSC testnet. It uses no funds. Install the locked dependencies and run one cold client with the final F settings.
+**New Nym measurement.** A live trial contacts the public services through Nym and then directly as a control. The direct requests expose your IP to those services. The runner sends a fixed unsigned request, stops at HTTP 402 and reads only BSC testnet. It uses no funds. Install the locked dependencies and run one cold client with preferred entry 2031 and an SDK-selected exit.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
 npm run check:node
 npm test
-npm run smoke:one
+npm run smoke:auto
 ```
 
 - The smoke check requires a WSS 9001 open event during setup, a ready tunnel through the application phase, a changed echo IP, zero new observed application TCP connections, two matching unsigned x402 challenges, two chain 97 block reads and valid catalogs.
 - Read `report/smoke-<UTC>/run-1.json` and `live.log`. `matchingChallenge` compares the redacted offers and header fingerprints from the two routes. `failed` lists missed checks. Any incomplete attempt returns a nonzero exit code. A ready tunnel or direct HTTP 402 alone cannot pass.
-- If the preferred exit is unavailable, `npm run smoke:auto` requests the same entry and lets the SDK choose an exit. Record it as a separate configuration. There is no automatic fallback or retry. Availability and latency can change.
-- In a fresh check on 1 January 2027 UTC, the preferred route reached ready in 9,815 ms, then the mixnet requests timed out. The direct HTTP 402 arrived in 399 ms. That attempt was incomplete and is excluded from both published samples.
+- To request the December F settings instead, run `npm run smoke:one`. It selects preferred entry 2031 and preferred exit 3320. A new measurement can take several minutes. Gateway availability, routing and latency can change.
+
+## January 1 recheck · separate from the video
+
+[Redacted measurements and three block headers](report/recheck-2027-01-01.json) · [Verification code](scripts/audit-recheck.mjs)
+
+| Preferred exit | First WSS 9001 | Tunnel ready | Mixnet GET | Mixnet x402 | Direct x402 | Result |
+| --- | ---: | ---: | --- | --- | --- | --- |
+| 3320 | 1,914 ms | 9,815 ms | Timeout | Timeout | 402 in 399 ms | Incomplete |
+| SDK selection | 1,985 ms | 11,900 ms | 200 in 6,273 ms | 402 in 17,291 ms | 402 in 364 ms | Passed |
+
+The second client observed a different echo IP and zero new application TCP connections. Both routes returned the same 1,908-byte challenge fingerprint. The mixnet read [block 151805862](https://testnet.bscscan.com/block/151805862) and the direct client read [151805866](https://testnet.bscscan.com/block/151805866). The earlier timeout still has a [direct control](https://testnet.bscscan.com/block/151805073). Two observations cannot establish why the preferred route timed out.
+
+`node scripts/audit-recheck.mjs` checks that **one incomplete attempt and one pass** agree with their evidence. Add `--live` to compare the three January block hashes and times with a second BSC testnet RPC. A successful audit means the records agree, including the timeout. Use the smoke commands for new Nym measurements. Both measurements ran on Windows with Node 24.22.1. No payment was signed or sent.
 
 ## Original measurements · 27 December 2026
 

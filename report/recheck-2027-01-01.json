@@ -1,0 +1,387 @@
+{
+  "chainId": 97,
+  "rpc": "https://bsc-testnet.bnbchain.org",
+  "observedUTC": "2027-01-01T03:37:55.239Z",
+  "blocks": [
+    {
+      "height": 151805073,
+      "hash": "0xaf4559d16881bd0930c0d5b5f0b72c80c7fb77a0d795d8cadd98279c0d4026c3",
+      "utc": "2027-01-01T03:31:16.000Z",
+      "explorer": "https://testnet.bscscan.com/block/151805073"
+    },
+    {
+      "height": 151805862,
+      "hash": "0xb59f9b39908734354660da45b9f3fa48bf80e88eb55d82a88381925d4f8ca76d",
+      "utc": "2027-01-01T03:37:12.000Z",
+      "explorer": "https://testnet.bscscan.com/block/151805862"
+    },
+    {
+      "height": 151805866,
+      "hash": "0xd7616ca45d7eea21d4c84476279e9a2926dc0b9978a7c49fa47e4bb176489fd1",
+      "utc": "2027-01-01T03:37:13.000Z",
+      "explorer": "https://testnet.bscscan.com/block/151805866"
+    }
+  ],
+  "captures": [
+    {
+      "startedUTC": "2027-01-01T03:29:31.600Z",
+      "finishedUTC": "2027-01-01T03:31:16.984Z",
+      "env": {
+        "node": "24.22.1",
+        "os": "win32",
+        "mixFetch": "3.1.2",
+        "mixTunnel": "0.3.7"
+      },
+      "endpoints": {
+        "echo": "https://api.ipify.org?format=json",
+        "x402": "https://dofarmin-x402-production.up.railway.app/v1/json-repair",
+        "bsc97": "https://bsc-testnet-dataseed.bnbchain.org",
+        "catalog": "https://dofarmin-x402-production.up.railway.app/catalog"
+      },
+      "tunnel": {
+        "state": "ready",
+        "readyMs": 9815
+      },
+      "opened": [
+        {
+          "origin": "wss://nym-gateway.nodes.guru:9001",
+          "ms": 1914
+        },
+        {
+          "origin": "wss://nym-gateway.nodes.guru:9001",
+          "ms": 4389
+        }
+      ],
+      "parallel": true,
+      "preferredEntry": 2031,
+      "preferredExit": 3320,
+      "mix": {
+        "echo": {
+          "ok": false,
+          "status": null,
+          "ms": 60016,
+          "error": "TIMEOUT"
+        },
+        "x402": {
+          "status": 0,
+          "ok": false,
+          "ms": 95002,
+          "paymentRequired": null,
+          "paymentSent": false,
+          "error": "TIMEOUT"
+        },
+        "chain": {
+          "status": 0,
+          "ms": 95005,
+          "ok": false,
+          "id": null,
+          "error": "TIMEOUT"
+        },
+        "block": {
+          "ok": false,
+          "number": null,
+          "ms": null
+        },
+        "catalog": {
+          "ok": false,
+          "ms": 95027,
+          "status": 0,
+          "tools": null,
+          "error": "TIMEOUT"
+        }
+      },
+      "direct": {
+        "echo": {
+          "ok": true,
+          "status": 200,
+          "ms": 392
+        },
+        "x402": {
+          "status": 402,
+          "ok": true,
+          "ms": 399,
+          "paymentRequired": {
+            "present": true,
+            "valid": true,
+            "bytes": 1908,
+            "sha256": "dcf7cf0933c8bd2dfd3d3b8eff3d358e48c47bc769ee979069053e542482f2dc",
+            "version": 2,
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          },
+          "paymentSent": false
+        },
+        "chain": {
+          "status": 200,
+          "ms": 402,
+          "ok": true,
+          "id": 97
+        },
+        "catalog": {
+          "ok": true,
+          "ms": 435,
+          "status": 200,
+          "tools": 69
+        },
+        "block": {
+          "ok": true,
+          "number": "151805073",
+          "ms": 83
+        }
+      },
+      "afterApp": {
+        "state": "ready"
+      },
+      "wss9001": true,
+      "source": {
+        "differ": null
+      },
+      "sockets": {
+        "started": true,
+        "ranToCompletion": true,
+        "byPhase": {
+          "setup": 5,
+          "app": 0,
+          "baseline": 4
+        },
+        "connections": [
+          {
+            "phase": "setup",
+            "host": "validator.nymtech.net",
+            "port": 443
+          },
+          {
+            "phase": "setup",
+            "host": "nym-gateway.nodes.guru",
+            "port": 9001
+          },
+          {
+            "phase": "setup",
+            "host": "validator.nymtech.net",
+            "port": 443
+          },
+          {
+            "phase": "setup",
+            "host": "validator.nymtech.net",
+            "port": 443
+          },
+          {
+            "phase": "setup",
+            "host": "nym-gateway.nodes.guru",
+            "port": 9001
+          },
+          {
+            "phase": "baseline",
+            "host": "api.ipify.org",
+            "port": 443
+          },
+          {
+            "phase": "baseline",
+            "host": "dofarmin-x402-production.up.railway.app",
+            "port": 443
+          },
+          {
+            "phase": "baseline",
+            "host": "dofarmin-x402-production.up.railway.app",
+            "port": 443
+          },
+          {
+            "phase": "baseline",
+            "host": "bsc-testnet-dataseed.bnbchain.org",
+            "port": 443
+          }
+        ],
+        "tunnelHostsIncludeNymApi": true,
+        "appHosts": [],
+        "bypassHosts": [],
+        "result": "PASS"
+      },
+      "pass": false
+    },
+    {
+      "startedUTC": "2027-01-01T03:36:40.695Z",
+      "finishedUTC": "2027-01-01T03:37:14.479Z",
+      "env": {
+        "node": "24.22.1",
+        "os": "win32",
+        "mixFetch": "3.1.2",
+        "mixTunnel": "0.3.7"
+      },
+      "endpoints": {
+        "echo": "https://api.ipify.org?format=json",
+        "x402": "https://dofarmin-x402-production.up.railway.app/v1/json-repair",
+        "bsc97": "https://bsc-testnet-dataseed.bnbchain.org",
+        "catalog": "https://dofarmin-x402-production.up.railway.app/catalog"
+      },
+      "tunnel": {
+        "state": "ready",
+        "readyMs": 11900
+      },
+      "opened": [
+        {
+          "origin": "wss://nym-gateway.nodes.guru:9001",
+          "ms": 1985
+        },
+        {
+          "origin": "wss://nym-gateway.nodes.guru:9001",
+          "ms": 4510
+        }
+      ],
+      "parallel": true,
+      "preferredEntry": 2031,
+      "preferredExit": "automatic",
+      "mix": {
+        "echo": {
+          "ok": true,
+          "status": 200,
+          "ms": 6273
+        },
+        "x402": {
+          "status": 402,
+          "ok": true,
+          "ms": 17291,
+          "paymentRequired": {
+            "present": true,
+            "valid": true,
+            "bytes": 1908,
+            "sha256": "dcf7cf0933c8bd2dfd3d3b8eff3d358e48c47bc769ee979069053e542482f2dc",
+            "version": 2,
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          },
+          "paymentSent": false
+        },
+        "chain": {
+          "status": 200,
+          "ms": 19295,
+          "ok": true,
+          "id": 97
+        },
+        "block": {
+          "ok": true,
+          "number": "151805862",
+          "ms": 886
+        },
+        "catalog": {
+          "ok": true,
+          "ms": 21461,
+          "status": 200,
+          "tools": 69
+        }
+      },
+      "direct": {
+        "echo": {
+          "ok": true,
+          "status": 200,
+          "ms": 298
+        },
+        "chain": {
+          "status": 200,
+          "ms": 337,
+          "ok": true,
+          "id": 97
+        },
+        "catalog": {
+          "ok": true,
+          "ms": 344,
+          "status": 200,
+          "tools": 69
+        },
+        "x402": {
+          "status": 402,
+          "ok": true,
+          "ms": 364,
+          "paymentRequired": {
+            "present": true,
+            "valid": true,
+            "bytes": 1908,
+            "sha256": "dcf7cf0933c8bd2dfd3d3b8eff3d358e48c47bc769ee979069053e542482f2dc",
+            "version": 2,
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "2000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          },
+          "paymentSent": false
+        },
+        "block": {
+          "ok": true,
+          "number": "151805866",
+          "ms": 62
+        }
+      },
+      "afterApp": {
+        "state": "ready"
+      },
+      "wss9001": true,
+      "source": {
+        "differ": true
+      },
+      "sockets": {
+        "started": true,
+        "ranToCompletion": true,
+        "byPhase": {
+          "setup": 5,
+          "app": 0,
+          "baseline": 4
+        },
+        "connections": [
+          {
+            "phase": "setup",
+            "host": "validator.nymtech.net",
+            "port": 443
+          },
+          {
+            "phase": "setup",
+            "host": "nym-gateway.nodes.guru",
+            "port": 9001
+          },
+          {
+            "phase": "setup",
+            "host": "validator.nymtech.net",
+            "port": 443
+          },
+          {
+            "phase": "setup",
+            "host": "validator.nymtech.net",
+            "port": 443
+          },
+          {
+            "phase": "setup",
+            "host": "nym-gateway.nodes.guru",
+            "port": 9001
+          },
+          {
+            "phase": "baseline",
+            "host": "api.ipify.org",
+            "port": 443
+          },
+          {
+            "phase": "baseline",
+            "host": "dofarmin-x402-production.up.railway.app",
+            "port": 443
+          },
+          {
+            "phase": "baseline",
+            "host": "dofarmin-x402-production.up.railway.app",
+            "port": 443
+          },
+          {
+            "phase": "baseline",
+            "host": "bsc-testnet-dataseed.bnbchain.org",
+            "port": 443
+          }
+        ],
+        "tunnelHostsIncludeNymApi": true,
+        "appHosts": [],
+        "bypassHosts": [],
+        "result": "PASS"
+      },
+      "pass": true
+    }
+  ]
+}
