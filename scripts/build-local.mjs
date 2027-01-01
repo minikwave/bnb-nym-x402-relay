@@ -10,8 +10,7 @@ for (const [path, report] of [['site/index.html', '../report/ROUTING_REPORT.md']
   ['site/video/index.html', '../../report/ROUTING_REPORT.md']]) {
   const html = readFileSync(path, 'utf8')
     .replace('href="' + pages + '" id="video"', 'href="./video/index.html" id="video"')
-    .replace(repo + '/tree/evidence/20261231-integration', repo)
-    .replace(/https:\/\/github\.com\/minikwave\/bnb-nym-x402-relay\/blob\/[a-f0-9]{40}\/report\/ROUTING_REPORT\.md/, report);
+    .replace(repo + '/blob/main/report/ROUTING_REPORT.md', report);
   assert.ok(html.includes('href="' + report + '"'), 'Local report link missing');
   if (path === 'site/index.html') assert.ok(html.includes('href="./video/index.html" id="video"'));
   writeFileSync(path, html);

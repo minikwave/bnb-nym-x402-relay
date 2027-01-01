@@ -4,6 +4,8 @@
 
 A BNB Chain agent can ask for a price through Nym before deciding whether to pay. This demo compares unsigned x402 challenges and read-only BSC testnet calls over the mixnet and a direct connection.
 
+**January 1, 2027** · [Compare both exits](https://minikwave.github.io/bnb-nym-x402-relay/#january) · [Watch from 01:20](https://minikwave.github.io/bnb-nym-x402-relay/video/#january) · [Inspect the JSON](report/recheck-2027-01-01.json)
+
 ## Reproduce with one checkout
 
 Use Node.js 24 LTS and npm. The commands work in PowerShell and POSIX shells. No wallet, API key, environment file or branch switch is required.
@@ -17,13 +19,14 @@ node scripts/audit-batch.mjs
 node scripts/audit-recheck.mjs
 ```
 
-**Offline replay.** Open `site/index.html`. Choose **Original 18**, **Dec 30 follow-up**, then **8 BSC headers**. **Watch 2 min** plays the included MP4 with English captions. The follow-up starts at 01:23 and the headers at 01:42. You can also open [the replay](demo/replay.html) and [the film](video/index.html) separately. The [chapter guide](docs/DEMO.md) describes each step.
+**Offline replay.** Open `site/index.html`. Choose **Original 18**, **Dec 30 follow-up**, **8 BSC headers** and **Jan 1 recheck**. **Watch 2 min** plays the included MP4 with English captions. The December follow-up starts at 01:02. The January comparison starts at 01:20. You can also open [the replay](demo/replay.html) and [the film](video/index.html) separately. The [chapter guide](docs/DEMO.md) describes each step.
 
 | Check | What to look for |
 | --- | --- |
 | Original 18 | Five paired HTTP 402 responses, eleven direct-only challenges and two setup failures. Three runs passed all five flows. Only successful pairs contribute to each latency row. |
 | [Dec 30 follow-up](report/smoke-2026-12-30T15-47-03-538Z/run-1.json) | New client, separate sample. WSS opened at 2,196 ms. The tunnel was ready at 8,912 ms. GET 200 took 9,338 ms and HTTP 402 took 14,400 ms. [One-line log](report/smoke-2026-12-30T15-47-03-538Z/live.log) |
 | [Eight block headers](report/bsc-headers.json) | Two BSC testnet reads each for F1–F3 and the separate follow-up. The audit checks block times against trial windows. |
+| [Jan 1 recheck](report/recheck-2027-01-01.json) | Preferred exit 3320 timed out after setup. A second client let the SDK select the exit and passed all five checks. |
 
 The x402 merchant offered `2000` atomic units on Base (`eip155:8453`). BSC testnet, chain 97, supplied the block reads. The public records contain a SHA-256 fingerprint and selected fields. The raw payment header and payee were omitted, so the offline audit cannot regenerate the original digest or authenticate the merchant. [Review the checks](scripts/audit-batch.mjs).
 
@@ -42,7 +45,7 @@ npm run smoke:auto
 - Read `report/smoke-<UTC>/run-1.json` and `live.log`. `matchingChallenge` compares the redacted offers and header fingerprints from the two routes. `failed` lists missed checks. Any incomplete attempt returns a nonzero exit code. A ready tunnel or direct HTTP 402 alone cannot pass.
 - To request the December F settings instead, run `npm run smoke:one`. It selects preferred entry 2031 and preferred exit 3320. A new measurement can take several minutes. Gateway availability, routing and latency can change.
 
-## January 1 recheck · separate from the video
+## January 1 recheck · video at 01:20
 
 [Redacted measurements and three block headers](report/recheck-2027-01-01.json) · [Verification code](scripts/audit-recheck.mjs)
 
@@ -51,7 +54,7 @@ npm run smoke:auto
 | 3320 | 1,914 ms | 9,815 ms | Timeout | Timeout | 402 in 399 ms | Incomplete |
 | SDK selection | 1,985 ms | 11,900 ms | 200 in 6,273 ms | 402 in 17,291 ms | 402 in 364 ms | Passed |
 
-The second client observed a different echo IP and zero new application TCP connections. Both routes returned the same 1,908-byte challenge fingerprint. The mixnet read [block 151805862](https://testnet.bscscan.com/block/151805862) and the direct client read [151805866](https://testnet.bscscan.com/block/151805866). The earlier timeout still has a [direct control](https://testnet.bscscan.com/block/151805073). Two observations cannot establish why the preferred route timed out.
+The second client observed a different echo IP and zero new application TCP connections. Both 1,908-byte challenge headers had the same SHA-256 fingerprint. The mixnet read [block 151805862](https://testnet.bscscan.com/block/151805862) and the direct client read [151805866](https://testnet.bscscan.com/block/151805866). The earlier timeout still has a [direct control](https://testnet.bscscan.com/block/151805073). Two observations cannot establish why the preferred route timed out.
 
 `node scripts/audit-recheck.mjs` checks that **one incomplete attempt and one pass** agree with their evidence. Add `--live` to compare the three January block hashes and times with a second BSC testnet RPC. A successful audit means the records agree, including the timeout. Use the smoke commands for new Nym measurements. Both measurements ran on Windows with Node 24.22.1. No payment was signed or sent.
 
@@ -159,4 +162,4 @@ The [Nym playground](https://nym.com/docs/developers/playground) shows the equiv
 
 ## Rebuild the hosted demo
 
-From a fresh checkout run `node scripts/build-pages.mjs` to produce the published Pages files. `node scripts/build-local.mjs` uses the same builder and changes navigation links in the two HTML pages for local viewing. Both write to `site/` and refuse to replace an existing directory. Use one builder per checkout. The browser data builder `node demo/build-replay.mjs` reads only the reviewed 18 attempts and the separate December 30 follow-up.
+From a fresh checkout run `node scripts/build-pages.mjs` to produce the published Pages files. `node scripts/build-local.mjs` uses the same builder and changes navigation links in the two HTML pages for local viewing. Both write to `site/` and refuse to replace an existing directory. Use one builder per checkout. The browser data builder `node demo/build-replay.mjs` uses the 18 original attempts, the December 30 follow-up and the two January 1 runs. Each set stays separate.

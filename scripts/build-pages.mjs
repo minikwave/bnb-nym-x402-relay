@@ -1,8 +1,9 @@
 // Run at the repository root. Only the browser assets and public examples are copied.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import assert from 'node:assert/strict';
-import { build } from '../demo/build-replay.mjs';
+import { build, buildJanuary, januaryFile } from '../demo/build-replay.mjs';
 const out = 'site';
 if (existsSync(out)) throw new Error('Use a fresh checkout or move the existing site directory first.');
 const read = file => readFileSync(file, 'utf8');
@@ -15,7 +16,9 @@ function forWeb(file) {
   return read('demo/' + file).replaceAll('../report/', './report/').replaceAll('../evidence/', './evidence/');
 }
 const {rows:runs, evidence} = build();
-for (const [name, variable, expected] of [['measurements', 'measurements', runs], ['follow-up', 'evidence', evidence]]) {
+const januaryReport = read('report/' + januaryFile);
+const january = await buildJanuary(JSON.parse(januaryReport));
+for (const [name, variable, expected] of [['measurements', 'measurements', runs], ['follow-up', 'evidence', evidence], ['january', 'january', january]]) {
   const generated = read('demo/' + name + '.js').trim();
   const prefix = 'const ' + variable + ' = ';
   assert.ok(generated.startsWith(prefix) && generated.endsWith(';'));
@@ -25,8 +28,15 @@ for (const [name, variable, expected] of [['measurements', 'measurements', runs]
 const log = read(evidence.log.slice(3));
 assert.match(log.trim(), /^1 [0-9TZ.:-]+ ready_ms=\d+ wss9001=true GET=200 get_ms=\d+ POST=402 header=true BSC97=\d+ PASS$/);
 emit('.nojekyll', '');
-emit('index.html', forWeb('replay.html'));
-for (const asset of ['measurements.js', 'follow-up.js', 'replay.js', 'replay.css']) emit(asset, forWeb(asset));
+let index = forWeb('replay.html');
+for (const asset of ['measurements.js', 'follow-up.js', 'january.js', 'replay.js', 'replay.css']) {
+  const content = forWeb(asset);
+  const version = createHash('sha256').update(content).digest('hex').slice(0, 10);
+  index = index.replace('"' + asset + '"', '"' + asset + '?v=' + version + '"');
+  emit(asset, content);
+}
+emit('index.html', index);
+emit('report/' + januaryFile, januaryReport);
 emit(evidence.log.slice(3), log);
 emit(evidence.headers.slice(3), read(evidence.headers.slice(3)));
 for (const {src} of [...runs,evidence.repeat]) {
