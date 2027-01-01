@@ -1,70 +1,50 @@
-# Nym x402 Mixnet Relay · two-minute walkthrough
+# Nym x402 Mixnet Relay
 
-[Watch the recording](https://minikwave.github.io/bnb-nym-x402-relay/video/) · [Open the demo](https://minikwave.github.io/bnb-nym-x402-relay/) · [English subtitles](../video/captions.en.srt)
+[Watch the two-minute demo](https://minikwave.github.io/bnb-nym-x402-relay/video/) · [Compare trials](https://minikwave.github.io/bnb-nym-x402-relay/#original) · [English subtitles](../video/captions.en.srt)
 
-Five matched IP checks and 18 attempts. The browser replays captured measurements. Opening a row never starts a tunnel or pays a merchant.
+How much longer does a BNB Chain agent wait for an unsigned price challenge through Nym? This silent recording shows the [local replay](../demo/replay.html) with English captions. It uses saved measurements and opens no network connections.
 
-## Recording plan
+## Follow along
 
-| Start | Chapter | On screen |
+| Start | Chapter | Action |
 | --- | --- | --- |
-| 00:00 | The question | Start on F1. Point to the overall count and the final three trials. |
-| 00:15 | Paired timings | Open the comparison. Read the IP, price challenge and block rows. Exclude tunnel setup. |
-| 00:38 | Partial runs | Close the comparison. Select B1 and B2. Scroll down to the failed chain check. |
-| 00:58 | Final settings | Select F1. Show readiness, the redacted IP comparison and the scope of the socket check. |
-| 01:20 | Price challenge | Show the Base offer and header comparison, then the separate BSC testnet block read. |
-| 01:37 | Three full passes | Select F2 and F3. End on the raw evidence link. |
+| 00:00 | Original 18 | Start on F1. Compare the original 18 attempts with the three attempts in batch F. |
+| 00:12 | Paired timings | Open Compare medians. Inspect the IP echo, price challenge and block rows. |
+| 00:33 | Two failures | Choose B1 and B2 in Recorded trial. Check setup and the chain ID response. |
+| 00:47 | F1 to F3 | Return to F1. Compare the unpaid Base offer with the BSC testnet read. Select F2 and F3. |
+| 01:23 | One follow-up | Choose Dec 30 follow-up. Check the separate run and compare HTTP 402 timings. |
+| 01:42 | Eight BSC headers | Choose 8 BSC headers. Match both routes to the original trial JSON and the corresponding block. |
+
+## What the replay establishes
+
+Only 3 of 18 attempts passed all five checks, all in batch F. Of the 18, five returned matching challenges on both routes, eleven returned a challenge only on the direct route and two stopped during setup. The [routing report](../report/ROUTING_REPORT.md) explains which trials contribute to each median. The sample is small and several settings changed together.
+
+The [separate repeat](https://minikwave.github.io/bnb-nym-x402-relay/#follow-up) used a new client on December 30. Its [run record](../report/smoke-2026-12-30T15-47-03-538Z/run-1.json) confirms the recorded digests matched. The public files omit the raw merchant header and IP addresses. There was no signature or payment.
+
+The [eight headers](https://minikwave.github.io/bnb-nym-x402-relay/#blocks) cover four trials with two BSC testnet reads each. The [saved comparison](../report/bsc-headers.json) checks historical blocks. It cannot authenticate the route or the merchant response.
 
 ## English transcript
 
-The captions are embedded in the video. Each timestamp below marks the start of a caption, rounded down to the nearest second.
+**00:00 · Original 18**
 
-**00:00** How much time does an agent trade for IP privacy?
+Can a BNB Chain agent check a price through Nym? How long does it take? We tested six configurations. Only three of the 18 original attempts passed all five checks.
 
-**00:04** x402 Mixnet Relay routes BSC testnet reads and price requests through Nym.
+**00:12 · Paired timings**
 
-**00:09** We tried six configurations across 18 runs. The final three passed every check.
+Open Compare medians. Five IP checks worked on both routes. The medians were 332 ms direct and 11.414 s via Nym. For five matched price challenges, the median rose from 384 ms to 22 seconds through Nym. Block reads took about a second via Nym. These times exclude tunnel setup. Close the table.
 
-**00:14** Open the table to compare five kinds of requests.
+**00:33 · Two failures**
 
-**00:18** A pair counts only when both routes worked in the same trial.
+Choose B1. Two WebSockets opened, but the tunnel never came up. Now check B2. The merchant returned a price. The BSC chain check timed out, so the relay skipped the block read.
 
-**00:22** Five IP checks had a median of 332 ms directly and 11.414 seconds via Nym.
+**00:47 · F1 to F3**
 
-**00:27** The median wait for a price challenge through Nym was 22 seconds.
+Switch to F1. We changed several settings together. The F1 tunnel was ready in nine seconds. The echo service saw a different IP address. Both addresses are withheld. HTTP 402 was the expected price challenge. The merchant quoted Base. The relay never paid. The separate BSC testnet query returned chain 97 and block 150,881,549 through Nym. Check F2. All five checks passed. Try F3. F3 passed too. That makes three out of three for the final configuration.
 
-**00:31** For block reads, the median was about a second. These timings exclude tunnel setup.
+**01:23 · One follow-up**
 
-**00:37** Why keep the failed trials? Look at B1.
+Open the follow-up. On December 30 we repeated F once. This run stays outside the original 18 and their medians. The new tunnel took 8.912 seconds to open. All five checks passed. Both routes returned HTTP 402 with matching digests. Nym took 14.4 seconds. Direct took 336 ms.
 
-**00:40** Setup failed before the tunnel was ready.
+**01:42 · Eight BSC headers**
 
-**00:44** B2 opened a tunnel in just under 12 seconds.
-
-**00:49** The merchant responded, but the chain check timed out. A working tunnel alone was not enough.
-
-**00:55** For F, we chose preferred nodes and the official RPC.
-
-**00:59** We also ran requests in parallel and allowed more time for DNS. F1 was ready in nine seconds.
-
-**01:05** The echo service saw a different source IP. We withheld both addresses.
-
-**01:10** The relay checked for new direct connections during the application phase.
-
-**01:15** The IP check returned HTTP 200 on both routes.
-
-**01:20** HTTP 402 was the price challenge we wanted. The merchant offered payment on Base.
-
-**01:25** Both headers had the same fingerprint. The relay stopped before signing or paying.
-
-**01:30** The separate BSC testnet read returned block 150,881,549 on chain 97.
-
-**01:35** Could we repeat the result?
-
-**01:38** F2 passed all five checks.
-
-**01:43** So did F3. All three runs in the final group passed. Earlier trials show where the relay can fail.
-
-**01:50** Each run links to its own evidence. Inspect the timing and the redacted IP comparison.
-
-**01:55** Compare all 18 trials without a wallet.
+Open 8 BSC headers. Four trials each have two block reads, one through Nym and one direct. The repeat read block 151,519,800 through Nym. The direct read was two blocks ahead. A second endpoint confirmed all eight blocks. It cannot verify which route the agent used.

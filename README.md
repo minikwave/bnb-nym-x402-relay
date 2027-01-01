@@ -2,6 +2,46 @@
 
 **[Compare recorded trials](https://minikwave.github.io/bnb-nym-x402-relay/)** · **[Watch the two-minute demo](https://minikwave.github.io/bnb-nym-x402-relay/video/)** · [Four-part routing report](report/ROUTING_REPORT.md)
 
+## Reproduce with one checkout
+
+Use Node.js 24 LTS and npm. The commands work in PowerShell and POSIX shells. No wallet, API key, environment file or branch switch is required.
+
+```sh
+git clone --depth 1 --single-branch https://github.com/minikwave/bnb-nym-x402-relay.git
+cd bnb-nym-x402-relay
+node scripts/build-local.mjs
+node scripts/audit-batch.mjs --challenges
+node scripts/audit-batch.mjs
+```
+
+**Offline replay.** Open `site/index.html`. Choose **Original 18**, **Dec 30 follow-up**, then **8 BSC headers**. **Watch 2 min** plays the included MP4 with English captions. The follow-up starts at 01:23 and the headers at 01:42. You can also open [the replay](demo/replay.html) and [the film](video/index.html) separately. The [chapter guide](docs/DEMO.md) describes each step.
+
+| Check | What to look for |
+| --- | --- |
+| Original 18 | Five paired HTTP 402 responses, eleven direct-only challenges and two setup failures. Three runs passed all five flows. Only successful pairs contribute to each latency row. |
+| [Dec 30 follow-up](report/smoke-2026-12-30T15-47-03-538Z/run-1.json) | New client, separate sample. WSS opened at 2,196 ms. The tunnel was ready at 8,912 ms. GET 200 took 9,338 ms and HTTP 402 took 14,400 ms. [One-line log](report/smoke-2026-12-30T15-47-03-538Z/live.log) |
+| [Eight block headers](report/bsc-headers.json) | Two BSC testnet reads each for F1–F3 and the separate follow-up. The audit checks block times against trial windows. |
+
+The x402 merchant offered `2000` atomic units on Base (`eip155:8453`). BSC testnet, chain 97, supplied the block reads. The public records contain a SHA-256 fingerprint and selected fields. The raw payment header and payee were omitted, so the offline audit cannot regenerate the original digest or authenticate the merchant. [Review the checks](scripts/audit-batch.mjs).
+
+**Independent block check.** Run `node scripts/audit-batch.mjs --live` to compare all eight stored hashes and timestamps with a second BSC testnet RPC. This command only checks block history. It does not open a Nym tunnel or measure routing.
+
+**New Nym measurement.** A live trial contacts the public services through Nym and then directly as a control. The direct requests expose your IP to those services. The runner sends a fixed unsigned request, stops at HTTP 402 and reads only BSC testnet. It uses no funds. Install the locked dependencies and run one cold client with the final F settings.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run check:node
+npm test
+npm run smoke:one
+```
+
+- The smoke check requires a WSS 9001 open event during setup, a ready tunnel through the application phase, a changed echo IP, zero new observed application TCP connections, two matching unsigned x402 challenges, two chain 97 block reads and valid catalogs.
+- Read `report/smoke-<UTC>/run-1.json` and `live.log`. `matchingChallenge` compares the redacted offers and header fingerprints from the two routes. `failed` lists missed checks. Any incomplete attempt returns a nonzero exit code. A ready tunnel or direct HTTP 402 alone cannot pass.
+- If the preferred exit is unavailable, `npm run smoke:auto` requests the same entry and lets the SDK choose an exit. Record it as a separate configuration. There is no automatic fallback or retry. Availability and latency can change.
+- In a fresh check on 1 January 2027 UTC, the preferred route reached ready in 9,815 ms, then the mixnet requests timed out. The direct HTTP 402 arrived in 399 ms. That attempt was incomplete and is excluded from both published samples.
+
+## Original measurements · 27 December 2026
+
 A BNB Chain agent reveals its IP address when it requests a price. This read-only relay sends BSC testnet queries and an unsigned x402 request through Nym. The merchant returns a price challenge. The agent stops before payment.
 
 **Five paired IP checks showed a different source address via Nym.** The median echo took **332 ms directly** and **11.414 s through Nym**. Only the final configuration passed every check, in **3 of 3** attempts. Across the entire experiment, **3 of 18** attempts passed.
@@ -38,7 +78,7 @@ Median setup time was **7,630 ms** for F1–F3 and **10,193 ms** for all 16 read
 
 Numbers are milliseconds from independent cold starts on Windows x64 using Node 24.22.3, @nymproject/mix-fetch 3.1.2 and @nymproject/mix-tunnel 0.3.7. The first batch used setup socket events. Later batches also recorded WebSocket open events on port 9001. A socket opening alone does not establish a functioning tunnel. The [full attempt table](report/ROUTING_REPORT.md#2-source-ip-and-per-run-evidence) keeps the failures and the direct comparisons.
 
-The merchant's first offer advertised `exact`, `eip155:8453`, and `2000` atomic units. This is a Base quote. The BNB integration uses BSC testnet chain 97 for read-only RPCs. We sent no payment and received no transaction hash. The [release suite](report/release.tap) passed all 22 tests. The [initial test log](report/tests.txt) covers 19 checks. The [three replay tests](tests/replay.test.mjs) also verify matched medians against raw trial data, reject incomplete pairs and exercise the trial selector.
+The merchant's first offer advertised `exact`, `eip155:8453`, and `2000` atomic units. This is a Base quote. The BNB integration uses BSC testnet chain 97 for read-only RPCs. We sent no payment and received no transaction hash. The [replay tests](tests/replay.test.mjs) exercise the trial selector and paired medians. The [live verdict tests](tests/smoke-verdict.test.mjs) check failures offline, including changed headers and unexpected sockets.
 
 ## Architecture
 
@@ -60,24 +100,15 @@ flowchart LR
 
 The entry sees the client IP. The exit sees the destination IP and port. HTTPS protects the request body in transit. The API still sees what the caller supplies. This demo makes no onchain address-privacy claim. See [scope](docs/SCOPE.md) and [prior work](docs/PRIOR_WORK.md).
 
-## Reproduce
+## Additional measurement options
 
-For a recording without new requests, open `demo/replay.html` after extracting the whole package. The trial selector covers all 18 runs. The browser uses filtered local measurements and links each row to the captured JSON. Rebuild that view with `node demo/build-replay.mjs` after reviewing any new runs.
+The socket observer needs Node 22.17+ in the 22.x line or Node 24.2+. Allow outbound TLS on 443 and WSS on 9001. The scripts use the Node SDK.
 
-Use Node 22.17 or later in the 22.x line, or 24.2 and later. The check relies on `net.client.socket` support. The live command needs outbound TCP 443 and the gateway’s announced WSS port, usually 9001. Run it from an environment that permits those connections.
-
-```sh
-npm ci --ignore-scripts
-npm run check:node
-npm test
-bash scripts/live_smoke.sh --official-rpc --parallel --patient --fixed-entry --fixed-exit
-```
-
-On Windows, use Git Bash or run `npm run smoke -- --official-rpc --parallel --patient --fixed-entry --fixed-exit` in PowerShell. The example selects the final batch F profile. F1 was followed by two fresh clients with the same settings. Availability of the selected public gateway and exit may change. A default invocation starts three isolated Node clients, records one sample per flow per client, then disconnects. A batch can take several minutes. Results go to a new `report/smoke-<UTC>/` folder. The exit code is 1 if any run misses a check. A failure leaves the evidence available. Rebuild the table separately with `node scripts/summarize-smoke.mjs > report/review.md`.
+`npm run smoke` or `bash scripts/live_smoke.sh` starts three independent clients using the F profile. Each client disconnects before the next starts. This can take several minutes. Local smoke folders stay out of Git. `node scripts/summarize-smoke.mjs` reproduces the original A–F report even after additional runs.
 
 | Option | Effect |
 |---|---|
-| No flags | Use the complete final batch F configuration. Supplying any flags selects only the requested options. |
+| No flags | Use the complete final batch F configuration. The same profile applies with `--single` alone. Other combinations select only the requested options. |
 | `--auto` | Use SDK exit discovery and the existing PublicNode BSC testnet RPC. |
 | `--official-rpc` | Use [BNB Chain’s testnet endpoint](https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/) on 443. |
 | `--fixed-exit` | Request the [documented preferred IPR](https://nym.com/docs/developers/exit-security) for node 3320, matched against A2. Availability varies. |
@@ -113,4 +144,4 @@ The [Nym playground](https://nym.com/docs/developers/playground) shows the equiv
 
 ## Rebuild the hosted demo
 
-From a fresh checkout, run `node scripts/build-pages.mjs` and serve `site/` as static files over HTTPS or localhost. The published `gh-pages` branch contains this output. No API keys, backend or wallet are required.
+From a fresh checkout run `node scripts/build-pages.mjs` to produce the published Pages files. `node scripts/build-local.mjs` uses the same builder and changes navigation links in the two HTML pages for local viewing. Both write to `site/` and refuse to replace an existing directory. Use one builder per checkout. The browser data builder `node demo/build-replay.mjs` reads only the reviewed 18 attempts and the separate December 30 follow-up.

@@ -10,3 +10,6 @@ report/raw/
 *.p12
 
 /site/
+
+# Newly measured runs are local. Previously committed public trials remain tracked.
+/report/smoke-*/

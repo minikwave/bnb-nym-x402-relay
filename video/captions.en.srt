@@ -1,114 +1,128 @@
 1
-00:00:00,000 --> 00:00:04,420
-How much time does an agent trade for IP privacy?
+00:00:00,000 --> 00:00:05,920
+Can a BNB Chain agent check a price through Nym?
+How long does it take?
 
 2
-00:00:04,500 --> 00:00:09,520
-x402 Mixnet Relay routes BSC testnet reads
-and price requests through Nym.
+00:00:06,000 --> 00:00:11,920
+We tested six configurations. Only three of the
+18 original attempts passed all five checks.
 
 3
-00:00:09,600 --> 00:00:14,820
-We tried six configurations across 18 runs.
-The final three passed every check.
+00:00:12,000 --> 00:00:13,920
+Open Compare medians.
 
 4
-00:00:14,900 --> 00:00:18,020
-Open the table to compare five kinds of requests.
+00:00:14,000 --> 00:00:19,920
+Five IP checks worked on both routes.
+The medians were 332 ms direct and 11.414 s via Nym.
 
 5
-00:00:18,100 --> 00:00:22,220
-A pair counts only when both routes
-worked in the same trial.
+00:00:20,000 --> 00:00:25,920
+For five matched price challenges, the median
+rose from 384 ms to 22 seconds through Nym.
 
 6
-00:00:22,300 --> 00:00:26,920
-Five IP checks had a median of 332 ms directly
-and 11.414 seconds via Nym.
+00:00:26,000 --> 00:00:30,920
+Block reads took about a second via Nym.
+These times exclude tunnel setup.
 
 7
-00:00:27,000 --> 00:00:31,520
-The median wait for a price challenge
-through Nym was 22 seconds.
+00:00:31,000 --> 00:00:32,920
+Close the table.
 
 8
-00:00:31,600 --> 00:00:37,120
-For block reads, the median was about a second.
-These timings exclude tunnel setup.
+00:00:33,000 --> 00:00:34,920
+Choose B1.
 
 9
-00:00:37,200 --> 00:00:40,420
-Why keep the failed trials? Look at B1.
+00:00:35,000 --> 00:00:38,920
+Two WebSockets opened, but the tunnel never came up.
 
 10
-00:00:40,500 --> 00:00:44,820
-Setup failed before the tunnel was ready.
+00:00:39,000 --> 00:00:40,920
+Now check B2.
 
 11
-00:00:44,900 --> 00:00:48,920
-B2 opened a tunnel in just under 12 seconds.
+00:00:41,000 --> 00:00:46,920
+The merchant returned a price. The BSC chain check
+timed out, so the relay skipped the block read.
 
 12
-00:00:49,000 --> 00:00:55,120
-The merchant responded, but the chain check timed out.
-A working tunnel alone was not enough.
+00:00:47,000 --> 00:00:48,920
+Switch to F1.
 
 13
-00:00:55,200 --> 00:00:59,120
-For F, we chose preferred nodes and the official RPC.
+00:00:49,000 --> 00:00:53,920
+We changed several settings together.
+The F1 tunnel was ready in nine seconds.
 
 14
-00:00:59,200 --> 00:01:04,920
-We also ran requests in parallel and allowed
-more time for DNS. F1 was ready in nine seconds.
+00:00:54,000 --> 00:00:58,920
+The echo service saw a different IP address.
+Both addresses are withheld.
 
 15
-00:01:05,000 --> 00:01:10,220
-The echo service saw a different source IP.
-We withheld both addresses.
+00:00:59,000 --> 00:01:04,920
+HTTP 402 was the expected price challenge.
+The merchant quoted Base. The relay never paid.
 
 16
-00:01:10,300 --> 00:01:15,220
-The relay checked for new direct connections
-during the application phase.
+00:01:05,000 --> 00:01:10,920
+The separate BSC testnet query returned chain 97
+and block 150,881,549 through Nym.
 
 17
-00:01:15,300 --> 00:01:19,920
-The IP check returned HTTP 200 on both routes.
+00:01:11,000 --> 00:01:12,920
+Check F2.
 
 18
-00:01:20,000 --> 00:01:24,920
-HTTP 402 was the price challenge we wanted.
-The merchant offered payment on Base.
+00:01:13,000 --> 00:01:15,920
+All five checks passed.
 
 19
-00:01:25,000 --> 00:01:29,920
-Both headers had the same fingerprint.
-The relay stopped before signing or paying.
+00:01:16,000 --> 00:01:17,920
+Try F3.
 
 20
-00:01:30,000 --> 00:01:35,720
-The separate BSC testnet read returned
-block 150,881,549 on chain 97.
+00:01:18,000 --> 00:01:22,920
+F3 passed too. That makes three out of three
+for the final configuration.
 
 21
-00:01:35,800 --> 00:01:38,420
-Could we repeat the result?
+00:01:23,000 --> 00:01:24,920
+Open the follow-up.
 
 22
-00:01:38,500 --> 00:01:43,520
-F2 passed all five checks.
+00:01:25,000 --> 00:01:30,920
+On December 30 we repeated F once.
+This run stays outside the original 18 and their medians.
 
 23
-00:01:43,600 --> 00:01:49,920
-So did F3. All three runs in the final group passed.
-Earlier trials show where the relay can fail.
+00:01:31,000 --> 00:01:35,920
+The new tunnel took 8.912 seconds to open.
+All five checks passed.
 
 24
-00:01:50,000 --> 00:01:55,320
-Each run links to its own evidence.
-Inspect the timing and the redacted IP comparison.
+00:01:36,000 --> 00:01:41,920
+Both routes returned HTTP 402 with matching digests.
+Nym took 14.4 seconds. Direct took 336 ms.
 
 25
-00:01:55,400 --> 00:01:59,920
-Compare all 18 trials without a wallet.
+00:01:42,000 --> 00:01:43,920
+Open 8 BSC headers.
+
+26
+00:01:44,000 --> 00:01:48,920
+Four trials each have two block reads,
+one through Nym and one direct.
+
+27
+00:01:49,000 --> 00:01:53,920
+The repeat read block 151,519,800 through Nym.
+The direct read was two blocks ahead.
+
+28
+00:01:54,000 --> 00:01:59,920
+A second endpoint confirmed all eight blocks.
+It cannot verify which route the agent used.

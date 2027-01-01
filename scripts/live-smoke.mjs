@@ -11,14 +11,18 @@ import { BNB, X402, ECHO_SERVICES, REDACTED_DIRECT_IP } from '../src/config.mjs'
 import { createRelay } from '../src/relay.mjs';
 import { createBnbPublicClient } from '../src/viem-adapter.mjs';
 import { parseEchoIp } from '../src/flows.mjs';
+import { assessSmoke } from '../src/smoke-verdict.mjs';
 import { median } from '../src/report.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-if (process.argv.length === 2) {
+if (process.argv.slice(2).every(arg => arg === '--single')) {
   process.argv.push('--official-rpc', '--parallel', '--patient', '--fixed-entry', '--fixed-exit');
 }
 if (process.argv[2] !== '--child') {
   const supported = new Set(['--official-rpc','--parallel','--patient','--fixed-entry','--fixed-exit','--single','--auto']);
+  if (process.argv.includes('--auto') && (process.argv.includes('--fixed-entry') || process.argv.includes('--fixed-exit'))) {
+    throw Error('Choose automatic or preferred nodes, not both.');
+  }
   for (const arg of process.argv.slice(2)) {
     if (!supported.has(arg)) throw Error('Unknown option. See README.md before running a live comparison.');
   }
@@ -144,13 +148,8 @@ async function once(path) {
       cause: /gateway/i.test(msg) ? 'gateway' : /timeout/i.test(msg) ? 'timeout' : /topology/i.test(msg) ? 'topology' : 'setup_error' };
   } finally {
     check.stop();
-    const sockets = check.summary();
-    const setup = sockets.connections.filter(c => c.phase === 'setup');
-    record.wss9001 = record.tunnel.state === 'ready' && setup.some(c => c.port === 9001
-      && opened.some(ws => ws.origin === 'wss://' + c.host + ':9001'));
-    record.pass = record.wss9001 && record.source?.differ === true && sockets.result === 'PASS'
-      && sockets.tunnelHostsIncludeNymApi && setup.every(c => c.host === 'validator.nymtech.net' || c.port === 9001)
-      && [record.mix, record.direct].every(side => ['echo','x402','chain','block','catalog'].every(k => side[k]?.ok));
+    record.sockets = check.summary();
+    Object.assign(record, assessSmoke(record));
     record.finishedUTC = new Date().toISOString();
     save();
     try { await disconnectMixTunnel(); } catch { /* process exit clears WASM timers */ }
@@ -177,16 +176,22 @@ if (process.argv[2] === '--child') {
       ...(parallel ? ['--parallel'] : []), ...(patient ? ['--patient'] : []),
       ...(fixedEntry ? ['--fixed-entry'] : [])],
       { stdio: 'ignore', timeout: patient ? 650000 : 480000 });
-    const record = existsSync(file) ? JSON.parse(readFileSync(file)) : {};
-    if (!record.finishedUTC || ![0,1].includes(child.status)) {
+    let record = {};
+    if (existsSync(file)) {
+      try { record = JSON.parse(readFileSync(file)); }
+      catch { record = { failure: 'incomplete_json' }; }
+    }
+    if (!record.finishedUTC || child.status !== (record.pass ? 0 : 1)) {
       record.pass = false;
-      record.failure = child.error?.code ?? 'child_failed';
+      record.failure = child.error?.code ?? record.failure ?? 'child_failed';
       write(file,record);
     }
     results.push(record);
     const line = [i, record.startedUTC, 'ready_ms=' + (record.tunnel?.readyMs ?? '-'),
       'wss9001=' + !!record.wss9001, 'GET=' + (record.mix?.echo?.status ?? '-'), 'get_ms=' + (record.mix?.echo?.ms ?? '-'),
       'POST=' + (record.mix?.x402?.status ?? '-'), 'header=' + !!record.mix?.x402?.paymentRequired?.valid,
+      'paired=' + (record.matchingChallenge === true),
+      'failed=' + (record.failed?.join(',') || record.failure || '-'),
       'BSC97=' + (record.mix?.block?.number ?? '-'), record.pass ? 'PASS' : 'INCOMPLETE'].join(' ');
     log.push(line);
     console.log(line);
