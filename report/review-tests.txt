@@ -1,0 +1,45 @@
+Node 24.22.3, Windows x64, 2026-12-31 UTC
+node --test tests/*.test.mjs
+
+✔ three recorded F trials plus a separate follow-up match all eight BSC heights (38.2981ms)
+✔ reject a missing WSS handshake even when the recorded pass flag is true (35.7719ms)
+✔ reject an extra socket in the application phase even when the recorded pass flag is true (17.7134ms)
+✔ reject a mismatched price challenge even when the recorded pass flag is true (26.09ms)
+✔ reject a payment attempt even when the recorded pass flag is true (12.6656ms)
+✔ reject a wrong chain ID even when the recorded pass flag is true (15.2732ms)
+✔ reject a mismatched block even when the recorded pass flag is true (11.3947ms)
+✔ reject a block from outside the sample window even when the recorded pass flag is true (10.0507ms)
+✔ reject an unchanged source even when the recorded pass flag is true (13.0432ms)
+✔ nodeSupportsBypassCheck: 22.17+ / 24.2+ / 25+ (13.487ms)
+✔ bypass check: app connections only to tunnel hosts -> PASS (29.0813ms)
+✔ bypass check: an app connection to another host -> FAIL and the host is named (17.7128ms)
+✔ bypass check: baseline-phase connections are ignored (15.3553ms)
+✔ bypass check: a check that never subscribed FAILs (6.1443ms)
+✔ reject missing and malformed PAYMENT-REQUIRED, including an incomplete offer (6.8465ms)
+✔ a 402 without its header fails even if the response body contains an offer (109.5762ms)
+✔ the request is unsigned and the public proof excludes the raw challenge and its payee (7.2027ms)
+✔ read-only relay rejects broadcast and non-demo merchant routes before contacting the transport (1.554ms)
+✔ local HTTP agent gets the actual challenge header back, using an offline fixture (13567.3226ms)
+✔ The five latency rows use exactly the same trial pairs as the routing report (328.9065ms)
+✔ Pairing drops both timings when a route fails or has no measured duration (11.662ms)
+✔ Trial navigation distinguishes setup failure, partial success and a full pass (9.8591ms)
+✔ Published cohorts and the follow-up are rebuilt independently from the saved runs (52.4301ms)
+✔ Follow-up navigation preserves the original selection and paired medians (7.737ms)
+✔ Each of the eight block headers links to its original trial and matching BscScan height (19.4338ms)
+✔ median: odd and even counts (6.7231ms)
+✔ parseEchoIp: json and text echo formats, rejects non-IP bodies (4.0345ms)
+✔ escapeCell escapes pipes and newlines (0.4958ms)
+✔ computeVerdict: live PASS report (1.3007ms)
+✔ computeVerdict: dry run is never PASS (3.351ms)
+✔ computeVerdict: failed tunnel is BLOCKED (0.7884ms)
+✔ computeVerdict: baseline-only is BASELINE ONLY (0.6651ms)
+✔ renderRoutingReport contains the four required parts and the redacted direct IP (5.2346ms)
+✔ renderRoutingReport shows the dry-run warning banner (1.9271ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26924.7664

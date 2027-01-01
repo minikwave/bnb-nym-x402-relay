@@ -1,0 +1,42 @@
+Node 24.22.3, Windows x64, 2026-12-30 UTC
+node --test tests/*.test.mjs
+
+✔ three recorded F trials plus a separate follow-up match all eight BSC heights (93.8906ms)
+✔ reject a missing WSS handshake even when the recorded pass flag is true (64.1483ms)
+✔ reject an extra socket in the application phase even when the recorded pass flag is true (37.483ms)
+✔ reject a mismatched price challenge even when the recorded pass flag is true (52.6368ms)
+✔ reject a payment attempt even when the recorded pass flag is true (26.0034ms)
+✔ reject a wrong chain ID even when the recorded pass flag is true (23.926ms)
+✔ reject a mismatched block even when the recorded pass flag is true (32.1144ms)
+✔ reject a block from outside the sample window even when the recorded pass flag is true (15.8834ms)
+✔ reject an unchanged source even when the recorded pass flag is true (23.6755ms)
+✔ nodeSupportsBypassCheck: 22.17+ / 24.2+ / 25+ (8.86ms)
+✔ bypass check: app connections only to tunnel hosts -> PASS (33.0134ms)
+✔ bypass check: an app connection to another host -> FAIL and the host is named (10.0874ms)
+✔ bypass check: baseline-phase connections are ignored (18.7636ms)
+✔ bypass check: a check that never subscribed FAILs (2.7162ms)
+✔ reject missing and malformed PAYMENT-REQUIRED, including an incomplete offer (9.9413ms)
+✔ a 402 without its header fails even if the response body contains an offer (198.1882ms)
+✔ the request is unsigned and the public proof excludes the raw challenge and its payee (8.7591ms)
+✔ read-only relay rejects broadcast and non-demo merchant routes before contacting the transport (2.737ms)
+✔ local HTTP agent gets the actual challenge header back, using an offline fixture (12541.3551ms)
+✔ The five latency rows use exactly the same trial pairs as the routing report (382.6608ms)
+✔ Pairing drops both timings when a route fails or has no measured duration (24.6931ms)
+✔ Trial navigation distinguishes setup failure, partial success and a full pass (46.9339ms)
+✔ median: odd and even counts (1.6183ms)
+✔ parseEchoIp: json and text echo formats, rejects non-IP bodies (0.8162ms)
+✔ escapeCell escapes pipes and newlines (0.2459ms)
+✔ computeVerdict: live PASS report (1.8685ms)
+✔ computeVerdict: dry run is never PASS (0.3114ms)
+✔ computeVerdict: failed tunnel is BLOCKED (0.2263ms)
+✔ computeVerdict: baseline-only is BASELINE ONLY (0.2346ms)
+✔ renderRoutingReport contains the four required parts and the redacted direct IP (2.8888ms)
+✔ renderRoutingReport shows the dry-run warning banner (0.8083ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46917.9487
