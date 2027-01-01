@@ -1,128 +1,112 @@
 1
 00:00:00,000 --> 00:00:05,920
-Can a BNB Chain agent check a price through Nym?
-How long does it take?
+Can a BNB Chain agent check a price through Nym
+and get the same offer as a direct request?
 
 2
 00:00:06,000 --> 00:00:11,920
-We tested six configurations. Only three of the
-18 original attempts passed all five checks.
+We tried six configurations. Three of the first 18 attempts
+passed all five checks.
 
 3
-00:00:12,000 --> 00:00:13,920
-Open Compare medians.
+00:00:12,000 --> 00:00:15,920
+Compare only the requests that worked on both routes.
 
 4
-00:00:14,000 --> 00:00:19,920
-Five IP checks worked on both routes.
-The medians were 332 ms direct and 11.414 s via Nym.
+00:00:16,000 --> 00:00:21,920
+Five IP checks matched by trial.
+The median was 332 ms direct and 11.414 s via Nym.
 
 5
-00:00:20,000 --> 00:00:25,920
-For five matched price challenges, the median
-rose from 384 ms to 22 seconds through Nym.
+00:00:22,000 --> 00:00:27,920
+For five paired price checks, the median went
+from 384 ms direct to 22 seconds through Nym.
 
 6
-00:00:26,000 --> 00:00:30,920
-Block reads took about a second via Nym.
-These times exclude tunnel setup.
+00:00:28,000 --> 00:00:29,920
+Now look at the failures.
 
 7
-00:00:31,000 --> 00:00:32,920
-Close the table.
+00:00:30,000 --> 00:00:31,920
+Select B1.
 
 8
-00:00:33,000 --> 00:00:34,920
-Choose B1.
+00:00:32,000 --> 00:00:37,920
+Two WebSockets opened. The tunnel never became ready.
 
 9
-00:00:35,000 --> 00:00:38,920
-Two WebSockets opened, but the tunnel never came up.
+00:00:38,000 --> 00:00:39,920
+Select B2.
 
 10
-00:00:39,000 --> 00:00:40,920
-Now check B2.
+00:00:40,000 --> 00:00:45,920
+The price arrived, but the chain check timed out.
+The relay skipped the block read.
 
 11
-00:00:41,000 --> 00:00:46,920
-The merchant returned a price. The BSC chain check
-timed out, so the relay skipped the block read.
+00:00:46,000 --> 00:00:47,920
+Return to F1.
 
 12
-00:00:47,000 --> 00:00:48,920
-Switch to F1.
+00:00:48,000 --> 00:00:52,920
+The tunnel was ready in 9.012 seconds.
+The IP echo changed.
 
 13
-00:00:49,000 --> 00:00:53,920
-We changed several settings together.
-The F1 tunnel was ready in nine seconds.
+00:00:53,000 --> 00:00:57,920
+HTTP 402 is the expected result.
+The merchant offered a price on Base.
 
 14
-00:00:54,000 --> 00:00:58,920
-The echo service saw a different IP address.
-Both addresses are withheld.
+00:00:58,000 --> 00:01:01,920
+The block read used BSC testnet, chain 97.
 
 15
-00:00:59,000 --> 00:01:04,920
-HTTP 402 was the expected price challenge.
-The merchant quoted Base. The relay never paid.
+00:01:02,000 --> 00:01:04,920
+Open the December 30 follow-up.
 
 16
 00:01:05,000 --> 00:01:10,920
-The separate BSC testnet query returned chain 97
-and block 150,881,549 through Nym.
+A fresh client passed all five checks.
+We kept this run separate from the original 18.
 
 17
-00:01:11,000 --> 00:01:12,920
-Check F2.
+00:01:11,000 --> 00:01:13,920
+Inspect the block headers.
 
 18
-00:01:13,000 --> 00:01:15,920
-All five checks passed.
+00:01:14,000 --> 00:01:19,920
+Eight block hashes matched a second RPC.
+The headers alone cannot prove which route was used.
 
 19
-00:01:16,000 --> 00:01:17,920
-Try F3.
+00:01:20,000 --> 00:01:24,920
+On January 1, we tried two more clients.
 
 20
-00:01:18,000 --> 00:01:22,920
-F3 passed too. That makes three out of three
-for the final configuration.
+00:01:25,000 --> 00:01:31,920
+Both requested entry 2031. With preferred exit 3320,
+the tunnel came up but the mixnet requests timed out.
 
 21
-00:01:23,000 --> 00:01:24,920
-Open the follow-up.
+00:01:32,000 --> 00:01:37,920
+Next, the Nym SDK selected the exit.
+The tunnel was ready in 11.900 seconds.
 
 22
-00:01:25,000 --> 00:01:30,920
-On December 30 we repeated F once.
-This run stays outside the original 18 and their medians.
+00:01:38,000 --> 00:01:43,920
+The IP echo changed. The GET returned 200 in 6.273 seconds.
 
 23
-00:01:31,000 --> 00:01:35,920
-The new tunnel took 8.912 seconds to open.
-All five checks passed.
+00:01:44,000 --> 00:01:49,920
+The unsigned request returned HTTP 402 in 17.291 seconds.
+The direct control took 364 milliseconds.
 
 24
-00:01:36,000 --> 00:01:41,920
-Both routes returned HTTP 402 with matching digests.
-Nym took 14.4 seconds. Direct took 336 ms.
+00:01:50,000 --> 00:01:54,920
+Both payment headers had the same SHA-256 fingerprint.
 
 25
-00:01:42,000 --> 00:01:43,920
-Open 8 BSC headers.
-
-26
-00:01:44,000 --> 00:01:48,920
-Four trials each have two block reads,
-one through Nym and one direct.
-
-27
-00:01:49,000 --> 00:01:53,920
-The repeat read block 151,519,800 through Nym.
-The direct read was two blocks ahead.
-
-28
-00:01:54,000 --> 00:01:59,920
-A second endpoint confirmed all eight blocks.
-It cannot verify which route the agent used.
+00:01:55,000 --> 00:01:59,920
+The BSC testnet read passed.
+No payment was signed or sent.
